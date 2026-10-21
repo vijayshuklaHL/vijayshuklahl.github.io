@@ -6,7 +6,7 @@ function useTypewriter(words: string[], typeSpeed = 80, eraseSpeed = 40, delay =
   const [isErasing, setIsErasing] = useState(false);
 
   useEffect(() => {
-    let timeout: NodeJS.Timeout;
+    let timeout: ReturnType<typeof setTimeout>;
     const currentWord = words[wordIndex];
 
     if (!isErasing && displayed.length < currentWord.length) {
@@ -69,9 +69,14 @@ const CONFIG = {
   github: "https://github.com/vijayshuklaHL",
   linkedin: "https://in.linkedin.com/in/vijay-shukla-108745223",
   email: "mailto:vijayshukla8416@gmail.com",
+  emailAddress: "vijayshukla8416@gmail.com",
   whatsapp: "https://wa.me/+918416992273",
   profileImg: "/images/profile.jpg",
   workshopImg: "/images/workshop.jpg",
+  company: "iDefender IT Services Pvt Ltd",
+  role: "CEO & DevOps Engineer",
+  // Formspree form ID; if emptied, the form falls back to opening the visitor's email client.
+  formspreeId: "xqpevrlj",
 };
 
 // ---------- Tiny runtime tests (run only in dev) ----------
@@ -167,8 +172,9 @@ const NavBar = () => (
         <nav className="hidden md:flex items-center gap-8 text-zinc-300">
         <a href="#projects" className="hover:text-white">Projects</a>
         <a href="#skills" className="hover:text-white">Skills</a>
+        <a href="#experience" className="hover:text-white">Experience</a>
         <a href="#showcase" className="hover:text-white">Showcase</a>
-        {/* <a href="#blog" className="hover:text-white">Blog</a> */}
+        <a href="#services" className="hover:text-white">Services</a>
         <a href="#contact" className="hover:text-white">Contact</a>
       </nav>
       <div className="flex items-center gap-3">
@@ -177,8 +183,12 @@ const NavBar = () => (
         <a href={CONFIG.whatsapp}   target="_blank"   rel="noopener noreferrer"   aria-label="WhatsApp"   className="p-2 rounded-xl hover:bg-zinc-800">
           <FaWhatsapp className="h-5 w-5 text-green-500" />
         </a>
-        <PillButton href={CONFIG.email}>Hire Me <ArrowRight className="h-4 w-4" /></PillButton>
-        <PillButton href="../Vijay_Shukla_Resume.pdf">   Download Resume <Download className="h-4 w-4" /> </PillButton> 
+        <span className="hidden sm:inline-flex">
+          <PillButton href={CONFIG.email}>Hire Me <ArrowRight className="h-4 w-4" /></PillButton>
+        </span>
+        <PillButton href="../Vijay_Shukla_Resume.pdf">
+          <span className="hidden sm:inline">Download </span>Resume <Download className="h-4 w-4" />
+        </PillButton>
       </div>
     </div>
   </div>
@@ -190,6 +200,9 @@ const Hero = () => (
     <div className="max-w-7xl mx-auto px-4 md:px-6 lg:px-8 flex flex-col lg:flex-row items-center justify-between gap-12">
       {/* Left copy */}
       <div className="max-w-2xl">
+        <p className="text-sm md:text-base text-teal-400 font-medium mb-4">
+          {CONFIG.role} · <span className="text-zinc-300">{CONFIG.company}</span>
+        </p>
         <div className="flex flex-wrap gap-2 mb-6">
           <span className="px-3 py-1 rounded-full bg-teal-500/10 text-teal-400 text-xs">DevOps</span>
           <span className="px-3 py-1 rounded-full bg-teal-500/10 text-teal-400 text-xs">DevSecOps</span>
@@ -200,12 +213,16 @@ const Hero = () => (
           <span className="px-3 py-1 rounded-full bg-teal-500/10 text-teal-400 text-xs">SRE</span>
           <span className="px-3 py-1 rounded-full bg-teal-500/10 text-teal-400 text-xs">Security</span>
           <span className="px-3 py-1 rounded-full bg-teal-500/10 text-teal-400 text-xs">Observability</span>
+          <span className="px-3 py-1 rounded-full bg-teal-500/10 text-teal-400 text-xs">Self-hosted AI</span>
         </div>
         <h1 className="text-4xl md:text-4xl font-bold tracking-tight text-white mb-6">
           <TypewriterWords />across cloud, on-premise, and hybrid environments - so teams move faster and safer.
         </h1>
         <p className="text-zinc-400 text-lg mb-8">
-          From cloud-native platforms to on-premises networks, I deliver resilient, secure, and automated solutions tailored to any environment. My work spans AWS, VPNs, CI/CD, secure collaboration, and more—empowering organizations to scale with confidence.
+          As CEO &amp; DevOps Engineer at {CONFIG.company}, I lead a team delivering
+          secure, automated platforms across cloud, on-premise, and hybrid environments.
+          My work spans AWS, Kubernetes, CI/CD, observability, self-hosted AI, and ERP
+          systems—and I stay hands-on, from the first pipeline to launch-day support.
         </p>
         <div className="flex flex-wrap gap-4">
           <a href="#projects" className="px-6 py-3 rounded-2xl bg-teal-500/90 hover:bg-teal-400 text-zinc-900 font-medium inline-flex items-center gap-2">
@@ -296,6 +313,36 @@ function OrbitingTiles() {
   );
 }
 
+// ---------- Stats / Metrics band ----------
+const stats = [
+  { value: "3+", label: "Years in DevOps" },
+  { value: "50+", label: "iOS Apps Automated" },
+  { value: "5", label: "Companies on One HRMS" },
+  { value: "40%", label: "Downtime Reduced" },
+];
+
+const Stats = () => (
+  <section className="py-12 bg-zinc-950 border-t border-zinc-800">
+    <div className="max-w-7xl mx-auto px-4 md:px-6 lg:px-8">
+      <div className="grid grid-cols-2 md:grid-cols-4 gap-4 md:gap-6">
+        {stats.map((s, i) => (
+          <motion.div
+            key={s.label}
+            initial={{ opacity: 0, y: 16 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, margin: "-40px" }}
+            transition={{ duration: 0.5, delay: i * 0.08 }}
+            className="rounded-3xl border-2 border-teal-500/40 bg-zinc-800/80 p-6 text-center shadow-xl shadow-teal-900/30"
+          >
+            <p className="text-4xl md:text-5xl font-bold text-teal-400">{s.value}</p>
+            <p className="mt-2 text-sm text-zinc-400 tracking-wide">{s.label}</p>
+          </motion.div>
+        ))}
+      </div>
+    </div>
+  </section>
+);
+
 // ---------- About ----------
 const About = () => (
   <section className="py-16 bg-zinc-950/95 border-t border-zinc-800">
@@ -304,13 +351,13 @@ const About = () => (
         <SectionHeader
           kicker="About"
           title="Vijay Shukla"
-          subtitle="DevOps engineer (2+ years) focused on automation, reliability, cost efficiency, and secure delivery."
+          subtitle="CEO & DevOps Engineer at iDefender IT Services — focused on automation, reliability, cost efficiency, and secure delivery."
         />
         <p className="text-zinc-300 leading-relaxed">
-          I design production-grade infrastructure and CI/CD that reduce toil and boost delivery speed. I’ve provisioned Amazon EKS clusters with secure networking and GitOps, automated <span className="font-medium text-zinc-100">50+ iOS app</span> releases with Fastlane + GitHub Actions, built centralized observability with Prometheus/Grafana/Loki, and implemented AWS-wide backups with OU policies and DR runbooks. I also built a Google Chat ChatOps bot ("AstroBot") used across teams to trigger 50+ workflows.
+          Since February 2026 I’ve led <span className="text-zinc-100 font-medium">{CONFIG.company}</span>, a DevOps, cloud, and security services company. In that role I’ve taken a B2B commerce platform to production on AWS, built a self-hosted AI assistant that works in Hindi and English, rolled out one HR system across <span className="font-medium text-zinc-100">five companies</span>, and moved our own tooling onto a monitored, self-hosted stack. I also mentor our interns and maintain an open-source developer tool, Session Pulse.
         </p>
         <p className="text-zinc-400 mt-3 text-sm">
-          Previously @ ThinkSys Software (Aug 2023—Present). Trained 10+ engineers on Kubernetes and mentored juniors. Awards: “Hero of the Cluster” (×3), Customer Delight.
+          Before that, at ThinkSys Software (Aug 2023 – Feb 2026), I provisioned Amazon EKS with secure networking and GitOps, automated <span className="text-zinc-200">50+ iOS app</span> releases with Fastlane + GitHub Actions, built centralized observability with Prometheus/Grafana/Loki, and trained 10+ engineers on Kubernetes. Awards: “Hero of the Cluster” (×3), Customer Delight.
         </p>
       </div>
       <div>
@@ -332,28 +379,67 @@ const About = () => (
 // ---------- Projects ----------
 type Project = {
   title: string;
+  org: string;
   challenge: string;
   solution: string;
   impact: string;
   tags: string[];
   href: string;
-  image: string; // NEW: per-project media
-  alt: string;
+  image?: string; // optional: cards without media show their tags on a gradient
+  alt?: string;
 };
 
 const projects: Project[] = [
   {
-    title: "ChatOps: AstroBot for Dev/Design Ops (50+ workflows)",
-    challenge: "Frequent manual operations across Dev/DevOps/Design slowed teams.",
-    solution: "Google Chat bot integrated with Rundeck + REST to trigger 50+ workflows via chat commands.",
-    impact: "Significantly reduced manual toil; faster incident and routine ops.",
-    tags: ["ChatOps", "Google Apps Script", "Rundeck", "APIs"],
-    href: "#case-astrobot",
-    image: "/images/projects/astrobot.png",
-    alt: "AstroBot ChatOps demo triggering deployment from Google Chat",
+    title: "B2B Commerce Platform: Cloud Build-out & Production Launch",
+    org: "iDefender",
+    challenge: "A B2B retail distributor needed its CRM, mobile-app APIs, and legacy data moved onto a secure, observable cloud platform.",
+    solution: "Built dev/staging/prod on AWS (RDS PostgreSQL, S3, ECR, CI pipelines), ran a phased legacy data migration, added daily AWS Backup, cAdvisor/Loki/Grafana monitoring, and Metabase dashboards exposed to AI tools via MCP behind Cloudflare Access.",
+    impact: "Production launch with post-launch support; a security audit surfaced 24 findings (4 critical) with a prioritized fix plan; idle cloud resources cleaned up to cut spend.",
+    tags: ["AWS", "RDS", "ECR", "CI/CD", "Grafana", "Loki", "Metabase", "Security Audit"],
+    href: "#projects",
+  },
+  {
+    title: "Self-hosted AI Assistant + WhatsApp Field-Ops Bot",
+    org: "iDefender",
+    challenge: "A construction group’s site teams needed quick answers and simple daily reporting—without sending company data to public AI services.",
+    solution: "On-prem LLM assistant (vLLM on GPU, Qwen2.5-14B) with RAG over company handbooks inside the team chat, plus a Twilio WhatsApp bot that syncs staff KYC onboarding, payment and material requests, and daily site updates into ERPNext.",
+    impact: "Standardized field reporting across sites in Hindi, Hinglish, and English, with sensitive data kept in-house.",
+    tags: ["vLLM", "RAG", "LLM", "Node.js", "Twilio", "ERPNext", "Mattermost"],
+    href: "#projects",
+  },
+  {
+    title: "Group-wide HRMS on ERPNext / Frappe HR",
+    org: "iDefender",
+    challenge: "Five group companies across several office locations needed one HR system with reliable attendance and payroll.",
+    solution: "Frappe HR with biometric attendance sync, geo-fenced check-in, leave policies and approvals, payroll with salary-slip emails, per-company branding, and an employee self-service portal.",
+    impact: "One HR platform for 5 companies; monthly payroll run end to end from a single system.",
+    tags: ["ERPNext", "Frappe HR", "Biometric Sync", "Payroll", "Automation"],
+    href: "#projects",
+  },
+  {
+    title: "Self-hosted Internal Platform & Security Tooling",
+    org: "iDefender",
+    challenge: "Cut hosting costs while getting visibility and control across the company’s internal services.",
+    solution: "Moved team chat from EKS to an on-prem server; set up Prometheus/Grafana/Loki/Blackbox monitoring with chat alerting; self-hosted OpenProject, Snipe-IT asset inventory, and Strapi CMS on Docker behind Caddy and Cloudflare Tunnel; added SonarQube + DefectDojo for AppSec.",
+    impact: "Lower hosting spend and one monitored, auditable stack, published through tunnels instead of open ports.",
+    tags: ["Docker", "Cloudflare Tunnel", "Caddy", "Grafana", "Snipe-IT", "SonarQube", "DefectDojo"],
+    href: "#projects",
+  },
+  {
+    title: "Open Source: Session Pulse for Claude Code",
+    org: "Open Source",
+    challenge: "Developers running several AI coding sessions had no simple way to see what each was doing or where their time went.",
+    solution: "A Python package with a local dashboard and tray indicator: live sessions, token use by model, active hours, a to-do board, and AI-generated follow-ups.",
+    impact: "Published on PyPI under MIT, with CI on Python 3.11–3.13.",
+    tags: ["Python", "PyPI", "GitHub Actions", "Open Source"],
+    href: "https://github.com/vijayshuklaHL/sessionpulse",
+    image: "/images/projects/session-pulse.jpg",
+    alt: "Session Pulse dashboard showing live sessions and token usage",
   },
   {
     title: "AWS EKS Infra Optimization + DR",
+    org: "ThinkSys",
     challenge: "SaaS workloads needed reliable ingress, backups, and alerting on EKS.",
     solution: "Improved ingress, added Velero backups, tuned Prometheus/Alertmanager, GitLab CI pipelines.",
     impact: "Higher reliability and DR readiness with better observability.",
@@ -364,6 +450,7 @@ const projects: Project[] = [
   },
   {
     title: "Fastlane + GitHub Actions: 50+ iOS Apps to TestFlight",
+    org: "ThinkSys",
     challenge: "Manual deployment across 50+ apps was slow and error-prone.",
     solution: "End-to-end CI/CD with Fastlane, GitHub Actions, signed builds, lane conventions, reusable workflows.",
     impact: "Release time: hours → minutes. 100% consistency across apps.",
@@ -374,6 +461,7 @@ const projects: Project[] = [
   },
   {
     title: "Company-wide Central Monitoring & Logging",
+    org: "ThinkSys",
     challenge: "Fragmented observability across servers and services.",
     solution: "Prometheus + Grafana + Loki + Promtail with exporters and SLO-based alerting.",
     impact: "Downtime −40%, incident detection +70%.",
@@ -383,17 +471,8 @@ const projects: Project[] = [
     alt: "Grafana dashboard and Loki logs",
   },
   {
-    title: "AWS Centralized Backups with Delegated Admin & OUs",
-    challenge: "Multi-account environment without unified backups/DR.",
-    solution: "AWS Backup with OU-level policies, cross-account vaults, DR runbooks.",
-    impact: "100% policy compliance; DR-ready.",
-    tags: ["AWS Backup", "Multi-Account", "DR"],
-    href: "#case-backup",
-    image: "/images/projects/aws-backup.png",
-    alt: "AWS Backup console with successful jobs",
-  },
-  {
     title: "Multi-Cluster K8s Secret Management with Vault",
+    org: "ThinkSys",
     challenge: "Secret sprawl and inconsistent auth across clusters.",
     solution: "Vault with multi-cluster auth, JWT/Kubernetes methods, standardized secret engines.",
     impact: "Simplified secrets mgmt; audit-friendly; safer deploys.",
@@ -402,36 +481,6 @@ const projects: Project[] = [
     image: "/images/projects/vault-multicluster.png",
     alt: "Vault UI with Kubernetes/JWT auth method",
   },
-    {
-      title: "AWS Backup & Control Tower Centralization",
-      challenge: "Multi-account AWS environments lacked unified backup and compliance.",
-      solution: "Centralized AWS Backup strategy integrated with Control Tower, automated OU-level and tag-based policies, resolved KMS/IAM issues.",
-      impact: "Improved governance, resilience, and compliance posture across AWS Organization.",
-      tags: ["AWS Backup", "Control Tower", "KMS", "IAM", "Automation"],
-      href: "#case-backup-control-tower",
-      image: "/images/projects/aws-backup.png", // Placeholder, update if you have a specific image
-      alt: "AWS Backup and Control Tower centralization diagram",
-    },
-    {
-      title: "Networking & VPN Automation (Netmaker, NordLayer, WireGuard)",
-      challenge: "Hybrid environments needed secure, scalable networking and private connectivity.",
-      solution: "Deployed Netmaker for peer-to-peer networking, integrated NordLayer gateways, implemented WireGuard clients for high-performance tunneling.",
-      impact: "Strengthened network security, private connectivity, and observability across distributed systems.",
-      tags: ["Netmaker", "NordLayer", "WireGuard", "VPN", "Networking"],
-      href: "#case-networking-vpn",
-      image: "/images/projects/networking-vpn.png", // Placeholder, update if you have a specific image
-      alt: "Networking and VPN automation architecture diagram",
-    },
-    {
-      title: "Secure Collaboration Platform Deployment (Rocket.Chat + Cloudflare WAF)",
-      challenge: "Internal teams required a secure, compliant chat platform with zero direct internet exposure.",
-      solution: "Deployed Rocket.Chat in private network, integrated Cloudflare Tunnel with WAF/DDoS protection, enabled encryption and retention policies.",
-      impact: "Delivered a compliant, highly secure collaboration solution for internal teams.",
-      tags: ["Rocket.Chat", "Cloudflare", "WAF", "DevSecOps", "Zero Trust"],
-      href: "#case-secure-collab",
-      image: "/images/projects/rocket-chat.png", // Placeholder, update if you have a specific image
-      alt: "Rocket.Chat deployment with Cloudflare WAF and secure access",
-    },
 ];
 
 const Projects = () => (
@@ -440,31 +489,44 @@ const Projects = () => (
       <SectionHeader
         kicker="Case Studies"
         title="Selected Work"
-        subtitle="Impact-driven DevOps projects packaged as clear stories: Challenge → Solution → Impact."
+        subtitle="Recent work at iDefender, open source, and earlier DevOps delivery at ThinkSys — each told as Challenge → Solution → Impact."
       />
       <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
         {projects.map((p, i) => (
           <motion.a
             key={i}
             href={p.href}
+            {...(p.href.startsWith("http") ? { target: "_blank", rel: "noopener noreferrer" } : {})}
             whileHover={{ y: -4 }}
             className="group rounded-3xl border-2 border-teal-500/40 bg-zinc-800/80 p-6 hover:border-teal-400 hover:bg-zinc-800/90 transition shadow-xl shadow-teal-900/30"
           >
-            {/* Media per-project with graceful fallback */}
-            <div className="h-36 w-full rounded-2xl border border-zinc-800 mb-4 overflow-hidden bg-gradient-to-br from-zinc-800 to-zinc-900">
-              <img
-                src={p.image}
-                alt={p.alt}
-                className="h-full w-full object-cover"
-                onError={(e) => {
-                  // fallback to gradient card text if file missing
-                  const el = e.currentTarget;
-                  const parent = el.parentElement;
-                  if (parent) parent.innerHTML = '<div class="h-full w-full flex items-center justify-center text-zinc-400 text-sm">Project Preview</div>';
-                }}
-              />
+            {/* Media per-project; cards without an image get a tag mosaic */}
+            <div className="h-36 w-full rounded-2xl border border-zinc-800 mb-4 overflow-hidden bg-gradient-to-br from-teal-900/40 via-zinc-800 to-zinc-900">
+              {p.image ? (
+                <img
+                  src={p.image}
+                  alt={p.alt}
+                  loading="lazy"
+                  className="h-full w-full object-cover"
+                  onError={(e) => {
+                    // fallback to gradient card text if file missing
+                    const el = e.currentTarget;
+                    const parent = el.parentElement;
+                    if (parent) parent.innerHTML = '<div class="h-full w-full flex items-center justify-center text-zinc-400 text-sm">Project Preview</div>';
+                  }}
+                />
+              ) : (
+                <div className="h-full w-full p-4 flex flex-wrap content-center justify-center gap-2">
+                  {p.tags.slice(0, 5).map((t) => (
+                    <span key={t} className="px-2.5 py-1 rounded-lg bg-zinc-900/70 border border-teal-500/30 text-teal-300 text-xs font-mono">
+                      {t}
+                    </span>
+                  ))}
+                </div>
+              )}
             </div>
 
+            <p className="text-xs uppercase tracking-widest text-teal-400/80 mb-1">{p.org}</p>
             <h3 className="text-lg font-semibold text-white group-hover:text-teal-300">
               {p.title}
             </h3>
@@ -490,14 +552,15 @@ const Skills = () => (
       <SectionHeader
         kicker="Capabilities"
         title="Skills as Systems"
-        subtitle="Strength Score across Cloud, CI/CD, Observability, and Security."
+        subtitle="Strength Score across Cloud, CI/CD, Observability, Security, and AI & Platforms."
       />
-      <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+      <div className="grid md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-6">
         {[
-          { name: "Cloud & Infra", items: ["AWS (EC2, S3, RDS, VPC, IAM)", "Terraform", "Kubernetes/EKS", "Docker"] },
+          { name: "Cloud & Infra", items: ["AWS (EC2, S3, RDS, ECR, VPC, IAM)", "Terraform", "Kubernetes/EKS", "Docker & Compose", "Caddy", "Cloudflare Tunnel"] },
           { name: "CI/CD", items: ["GitHub Actions", "GitLab CI", "TeamCity", "ArgoCD", "Fastlane", "Jenkins"] },
-          { name: "Observability", items: ["Prometheus", "Grafana", "Loki", "Promtail", "CloudWatch", "Alertmanager"] },
-          { name: "Security & DevSecOps", items: ["Vault", "KMS", "RBAC", "IAM Policies", "CIS Basics"] },
+          { name: "Observability", items: ["Prometheus", "Grafana", "Loki", "Promtail", "cAdvisor", "Blackbox Exporter"] },
+          { name: "Security & DevSecOps", items: ["Vault", "KMS & IAM Policies", "Cloudflare Access", "SonarQube", "DefectDojo", "Security Audits"] },
+          { name: "AI & Platforms", items: ["vLLM & Self-hosted LLMs", "RAG", "MCP", "ERPNext / Frappe HR", "Metabase", "Twilio WhatsApp"] },
         ].map((col) => (
           <div key={col.name} className="group relative rounded-3xl bg-zinc-800/80 border-2 border-teal-500/40 p-6 transition-all duration-300 hover:scale-105 hover:shadow-[0_0_24px_rgba(20,184,166,0.18)] overflow-hidden shadow-xl shadow-teal-900/30">
             {/* Shine effect */}
@@ -515,6 +578,102 @@ const Skills = () => (
               </ul>
             </div>
           </div>
+        ))}
+      </div>
+    </div>
+  </section>
+);
+
+// ---------- Experience Timeline ----------
+const experience = [
+  {
+    role: "CEO & DevOps Engineer",
+    org: "iDefender IT Services Pvt Ltd",
+    period: "Feb 2026 – Present",
+    current: true,
+    points: [
+      "Lead the company's DevOps, cloud, AI, and security practice across group companies and client engagements, setting technical direction and delivery standards.",
+      "Took a B2B commerce platform to production on AWS: environments, legacy data migration, backups, monitoring, and a 24-finding security audit.",
+      "Built a self-hosted AI assistant (vLLM + RAG) and a WhatsApp-to-ERPNext bot for construction field operations.",
+      "Rolled out one ERPNext / Frappe HR system for 5 companies: biometric attendance, payroll, and an employee self-service portal.",
+      "Run the intern program and the in-house stack (monitoring, OpenProject, Snipe-IT, SonarQube/DefectDojo); open-sourced Session Pulse on PyPI.",
+    ],
+    tags: ["Leadership", "DevSecOps", "AWS", "Self-hosted AI", "ERPNext"],
+  },
+  {
+    role: "DevOps Engineer",
+    org: "ThinkSys Software",
+    period: "Aug 2023 – Feb 2026",
+    current: false,
+    points: [
+      "Provisioned Amazon EKS with secure networking and GitOps; automated 50+ iOS releases with Fastlane + GitHub Actions.",
+      "Built centralized observability (Prometheus/Grafana/Loki) and AWS-wide backups with OU policies and DR runbooks.",
+      "Trained 10+ engineers on Kubernetes and mentored juniors. Awards: “Hero of the Cluster” (×3), Customer Delight.",
+    ],
+    tags: ["EKS", "CI/CD", "Observability", "AWS Backup"],
+  },
+  {
+    role: "Cybersecurity & Systems Foundations",
+    org: "IBM Cybersecurity Analyst Professional Certificate",
+    period: "2023",
+    current: false,
+    points: [
+      "Threat intelligence, network security, SIEM, and incident response fundamentals that underpin a security-first approach to infrastructure.",
+    ],
+    tags: ["Security", "SIEM", "Incident Response"],
+  },
+];
+
+const Experience = () => (
+  <section id="experience" className="py-20 bg-zinc-950 border-t border-zinc-800">
+    <div className="max-w-4xl mx-auto px-4 md:px-6 lg:px-8">
+      <SectionHeader
+        kicker="Career"
+        title="Experience"
+        subtitle="From hands-on DevOps delivery to leading a services company — a security-first track record."
+      />
+      <div className="relative border-l border-zinc-800 ml-3 md:ml-4">
+        {experience.map((job, i) => (
+          <motion.div
+            key={i}
+            initial={{ opacity: 0, x: -12 }}
+            whileInView={{ opacity: 1, x: 0 }}
+            viewport={{ once: true, margin: "-40px" }}
+            transition={{ duration: 0.45, delay: i * 0.05 }}
+            className="relative pl-8 md:pl-10 pb-10 last:pb-0"
+          >
+            {/* Dot */}
+            <span
+              className={
+                "absolute -left-[7px] top-1.5 h-3.5 w-3.5 rounded-full border-2 " +
+                (job.current
+                  ? "bg-teal-400 border-teal-300 shadow-[0_0_12px_rgba(20,184,166,0.8)]"
+                  : "bg-zinc-700 border-zinc-600")
+              }
+            />
+            <div className="rounded-3xl border-2 border-teal-500/40 bg-zinc-800/80 p-6 shadow-xl shadow-teal-900/30">
+              <div className="flex flex-wrap items-baseline justify-between gap-2">
+                <h3 className="text-lg font-semibold text-white">{job.role}</h3>
+                <span className="text-xs uppercase tracking-widest text-teal-400/90">
+                  {job.period}
+                </span>
+              </div>
+              <p className="text-teal-300/90 text-sm mt-1">{job.org}</p>
+              <ul className="mt-3 space-y-2 text-zinc-300 text-sm">
+                {job.points.map((pt, j) => (
+                  <li key={j} className="flex gap-2">
+                    <span className="mt-1.5 h-1.5 w-1.5 rounded-full bg-teal-400/90 shrink-0" />
+                    <span>{pt}</span>
+                  </li>
+                ))}
+              </ul>
+              <div className="mt-4 flex flex-wrap gap-2">
+                {job.tags.map((t) => (
+                  <Badge key={t}>{t}</Badge>
+                ))}
+              </div>
+            </div>
+          </motion.div>
         ))}
       </div>
     </div>
@@ -620,23 +779,13 @@ const Showcase = () => {
 
   // Auto-rotate carousel
   React.useEffect(() => {
-    console.log('Auto-rotation effect running, isPaused:', isPaused);
-    
-    if (isPaused) {
-      console.log('Auto-rotation paused');
-      return;
-    }
-    
-    console.log('Starting auto-rotation interval');
+    if (isPaused) return;
+
     const interval = setInterval(() => {
-      console.log('Auto-rotating to next item');
       setActiveIndex((prev) => (prev + 1) % showcaseItems.length);
     }, 4000); // Change every 4 seconds
 
-    return () => {
-      console.log('Clearing auto-rotation interval');
-      clearInterval(interval);
-    };
+    return () => clearInterval(interval);
   }, [isPaused, showcaseItems.length]);
 
   // Keyboard navigation
@@ -644,11 +793,9 @@ const Showcase = () => {
     const handleKeyPress = (e: KeyboardEvent) => {
       if (e.key === 'ArrowLeft') {
         e.preventDefault();
-        console.log('Left arrow pressed, navigating to previous');
         setActiveIndex((prev) => (prev - 1 + showcaseItems.length) % showcaseItems.length);
       } else if (e.key === 'ArrowRight') {
         e.preventDefault();
-        console.log('Right arrow pressed, navigating to next');
         setActiveIndex((prev) => (prev + 1) % showcaseItems.length);
       } else if (e.key === ' ') {
         e.preventDefault();
@@ -661,11 +808,9 @@ const Showcase = () => {
   }, [showcaseItems.length]);
 
   const goToNext = () => {
-    console.log('goToNext called, current index:', activeIndex);
     setActiveIndex((prev) => (prev + 1) % showcaseItems.length);
   };
   const goToPrev = () => {
-    console.log('goToPrev called, current index:', activeIndex);
     setActiveIndex((prev) => (prev - 1 + showcaseItems.length) % showcaseItems.length);
   };
 
@@ -692,12 +837,7 @@ const Showcase = () => {
           {/* Auto-play indicator */}
           <div className="absolute top-4 right-4 z-[100]">
             <motion.button
-              onClick={() => {
-                console.log('Pause/Play button clicked, current state:', isPaused);
-                setIsPaused(prev => !prev);
-              }}
-              onMouseDown={() => console.log('Pause/Play button mouse down')}
-              onTouchStart={() => console.log('Pause/Play button touch start')}
+              onClick={() => setIsPaused((prev) => !prev)}
               className="p-2 rounded-full bg-zinc-800/80 border border-zinc-700 text-zinc-300 hover:text-white hover:bg-zinc-700/80 transition-colors cursor-pointer"
               whileHover={{ scale: 1.1 }}
               whileTap={{ scale: 0.9 }}
@@ -709,12 +849,7 @@ const Showcase = () => {
 
           {/* Navigation arrows */}
           <motion.button
-            onClick={() => {
-              console.log('Previous button clicked');
-              goToPrev();
-            }}
-            onMouseDown={() => console.log('Previous button mouse down')}
-            onTouchStart={() => console.log('Previous button touch start')}
+            onClick={goToPrev}
             className="absolute left-4 top-1/2 -translate-y-1/2 z-[90] p-3 rounded-full bg-zinc-800/80 border border-zinc-700 text-zinc-300 hover:text-white hover:bg-zinc-700/80 transition-colors cursor-pointer"
             whileHover={{ scale: 1.1 }}
             whileTap={{ scale: 0.9 }}
@@ -724,12 +859,7 @@ const Showcase = () => {
           </motion.button>
 
           <motion.button
-            onClick={() => {
-              console.log('Next button clicked');
-              goToNext();
-            }}
-            onMouseDown={() => console.log('Next button mouse down')}
-            onTouchStart={() => console.log('Next button touch start')}
+            onClick={goToNext}
             className="absolute right-4 top-1/2 -translate-y-1/2 z-[90] p-3 rounded-full bg-zinc-800/80 border border-zinc-700 text-zinc-300 hover:text-white hover:bg-zinc-700/80 transition-colors cursor-pointer"
             whileHover={{ scale: 1.1 }}
             whileTap={{ scale: 0.9 }}
@@ -1023,6 +1153,109 @@ const AwardsCerts = () => (
   </section>
 );
 
+// ---------- Services ----------
+const serviceOfferings = [
+  {
+    icon: <ServerCog className="h-6 w-6" />,
+    title: "Cloud & Infrastructure",
+    description: "AWS, Kubernetes/EKS, and Terraform. Design and run resilient, cost-efficient platforms.",
+  },
+  {
+    icon: <Boxes className="h-6 w-6" />,
+    title: "CI/CD Automation",
+    description: "GitHub Actions, GitLab CI, ArgoCD, Fastlane. Ship faster with reliable, repeatable pipelines.",
+  },
+  {
+    icon: <IconLineChart className="h-6 w-6" />,
+    title: "Observability & SRE",
+    description: "Prometheus, Grafana, Loki with SLO-based alerting that cuts downtime and noise.",
+  },
+  {
+    icon: <Shield className="h-6 w-6" />,
+    title: "DevSecOps & Security",
+    description: "Vault, IAM, zero-trust networking, and WAF — security baked into every stage of delivery.",
+  },
+];
+
+const engagementModels = [
+  {
+    title: "Hourly Engagement",
+    subtitle: "(on-demand work)",
+    description: "Quick fixes, troubleshooting, and one-off tasks",
+    icon: "⚡",
+  },
+  {
+    title: "Retainer Packages",
+    subtitle: "(part-time weekly/monthly support)",
+    description: "Ongoing support and maintenance",
+    icon: "📅",
+  },
+  {
+    title: "Dedicated Engagement",
+    subtitle: "(full-time contract)",
+    description: "Complete DevOps ownership and management",
+    icon: "🎯",
+  },
+  {
+    title: "Project-Based Work",
+    subtitle: "(fixed scope)",
+    description: "Specific project deliverables and timelines",
+    icon: "🚀",
+  },
+];
+
+const Services = () => (
+  <section id="services" className="py-20 bg-zinc-950/95 border-t border-zinc-800">
+    <div className="max-w-7xl mx-auto px-4 md:px-6 lg:px-8">
+      <SectionHeader
+        kicker="What I Offer"
+        title="Services"
+        subtitle="DevOps, cloud, and security expertise — delivered through the engagement model that fits your team."
+      />
+
+      {/* Capabilities */}
+      <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        {serviceOfferings.map((s) => (
+          <div
+            key={s.title}
+            className="group relative rounded-3xl border-2 border-teal-500/40 bg-zinc-800/80 p-6 transition-all duration-300 hover:scale-105 hover:border-teal-400 hover:shadow-[0_0_24px_rgba(20,184,166,0.18)] overflow-hidden shadow-xl shadow-teal-900/30"
+          >
+            <div className="absolute top-0 -inset-full h-full w-1/2 z-5 block transform -skew-x-12 bg-gradient-to-r from-transparent to-white opacity-40 group-hover:animate-shine" />
+            <div className="relative z-10">
+              <div className="inline-flex items-center justify-center h-12 w-12 rounded-2xl bg-teal-500/10 text-teal-400 mb-4">
+                {s.icon}
+              </div>
+              <h3 className="text-white font-semibold mb-2">{s.title}</h3>
+              <p className="text-zinc-300 text-sm">{s.description}</p>
+            </div>
+          </div>
+        ))}
+      </div>
+
+      {/* Engagement models */}
+      <h3 className="text-center text-zinc-200 text-lg font-medium mt-14 mb-6">
+        Flexible engagement models
+      </h3>
+      <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+        {engagementModels.map((service, i) => (
+          <div
+            key={i}
+            className="group relative rounded-3xl border-2 border-teal-500/40 bg-zinc-800/80 p-6 transition-all duration-300 hover:scale-105 hover:border-teal-400 hover:bg-zinc-800/90 hover:shadow-[0_0_24px_rgba(20,184,166,0.18)] overflow-hidden shadow-xl shadow-teal-900/30"
+          >
+            <div className="absolute top-0 -inset-full h-full w-1/2 z-5 block transform -skew-x-12 bg-gradient-to-r from-transparent to-white opacity-40 group-hover:animate-shine" />
+            <div className="relative z-10 text-center">
+              <div className="text-3xl mb-3">{service.icon}</div>
+              <h4 className="text-lg font-semibold text-white mb-1">{service.title}</h4>
+              <p className="text-sm text-teal-400 mb-3">{service.subtitle}</p>
+              <p className="text-zinc-300 text-sm">{service.description}</p>
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+);
+
 // ---------- Contact & Footer ----------
 // const Contact = () => (
 //   <section id="contact" className="py-20 bg-zinc-950/95 border-t border-zinc-800">
@@ -1035,11 +1268,90 @@ const AwardsCerts = () => (
 //   </section>
 // );
 
+const ContactForm = () => {
+  const [status, setStatus] = useState<"idle" | "submitting" | "success" | "error">("idle");
+
+  const inputClass =
+    "w-full rounded-2xl bg-zinc-900/70 border border-zinc-700 px-4 py-3 text-sm text-zinc-100 placeholder-zinc-500 outline-none focus:border-teal-400 focus:ring-1 focus:ring-teal-400/50 transition";
+
+  const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
+    e.preventDefault();
+    const form = e.currentTarget;
+    const data = new FormData(form);
+    const name = String(data.get("name") || "");
+    const email = String(data.get("email") || "");
+    const message = String(data.get("message") || "");
+
+    // No Formspree ID configured yet → fall back to the visitor's email client.
+    if (!CONFIG.formspreeId) {
+      const subject = encodeURIComponent(`Portfolio enquiry from ${name}`);
+      const body = encodeURIComponent(`${message}\n\n— ${name} (${email})`);
+      window.location.href = `mailto:${CONFIG.emailAddress}?subject=${subject}&body=${body}`;
+      return;
+    }
+
+    try {
+      setStatus("submitting");
+      const res = await fetch(`https://formspree.io/f/${CONFIG.formspreeId}`, {
+        method: "POST",
+        headers: { Accept: "application/json" },
+        body: data,
+      });
+      setStatus(res.ok ? "success" : "error");
+      if (res.ok) form.reset();
+    } catch {
+      setStatus("error");
+    }
+  };
+
+  if (status === "success") {
+    return (
+      <div className="rounded-3xl border-2 border-teal-500/40 bg-zinc-800/80 p-8 text-center shadow-xl shadow-teal-900/30">
+        <div className="text-4xl mb-3">✅</div>
+        <h3 className="text-white font-semibold text-lg">Thanks — message sent!</h3>
+        <p className="text-zinc-400 text-sm mt-2">I’ll get back to you shortly.</p>
+      </div>
+    );
+  }
+
+  return (
+    <form
+      onSubmit={handleSubmit}
+      className="rounded-3xl border-2 border-teal-500/40 bg-zinc-800/80 p-6 md:p-8 text-left shadow-xl shadow-teal-900/30 space-y-4"
+    >
+      <div className="grid sm:grid-cols-2 gap-4">
+        <div>
+          <label htmlFor="name" className="block text-sm text-zinc-300 mb-1.5">Name</label>
+          <input id="name" name="name" type="text" required placeholder="Your name" className={inputClass} />
+        </div>
+        <div>
+          <label htmlFor="email" className="block text-sm text-zinc-300 mb-1.5">Email</label>
+          <input id="email" name="email" type="email" required placeholder="you@company.com" className={inputClass} />
+        </div>
+      </div>
+      <div>
+        <label htmlFor="message" className="block text-sm text-zinc-300 mb-1.5">Message</label>
+        <textarea id="message" name="message" required rows={5} placeholder="Tell me about your infrastructure challenge…" className={inputClass} />
+      </div>
+      {status === "error" && (
+        <p className="text-sm text-red-400">Something went wrong. Please email me directly at {CONFIG.emailAddress}.</p>
+      )}
+      <button
+        type="submit"
+        disabled={status === "submitting"}
+        className="inline-flex items-center gap-2 rounded-2xl px-6 py-3 text-sm font-medium bg-teal-500/90 hover:bg-teal-400 text-zinc-900 transition disabled:opacity-60"
+      >
+        {status === "submitting" ? "Sending…" : (<>Send Message <ArrowRight className="h-4 w-4" /></>)}
+      </button>
+    </form>
+  );
+};
+
 const Contact = () => (
   <section id="contact" className="py-20 bg-zinc-950/95 border-t border-zinc-800">
-    <div className="max-w-5xl mx-auto px-4 md:px-6 lg:px-8 text-center">
+    <div className="max-w-3xl mx-auto px-4 md:px-6 lg:px-8 text-center">
       <SectionHeader kicker="Let’s Talk" title="Ready to scale your infrastructure with confidence?" subtitle="Tell me about your challenges. I’ll bring the automation, reliability, and speed." />
-      <div className="flex flex-wrap items-center justify-center gap-3">
+      <div className="flex flex-wrap items-center justify-center gap-3 mb-8">
         <PillButton href={CONFIG.email}><Mail className="h-4 w-4" /> Email Me</PillButton>
         <a
           href={CONFIG.whatsapp}
@@ -1051,46 +1363,7 @@ const Contact = () => (
         </a>
       </div>
 
-             {/* Service Availability Cards */}
-       <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-         {[
-           {
-             title: "Hourly Engagement",
-             subtitle: "(on-demand work)",
-             description: "Quick fixes, troubleshooting, and one-off tasks",
-             icon: "⚡"
-           },
-           {
-             title: "Retainer Packages",
-             subtitle: "(part-time weekly/monthly support)",
-             description: "Ongoing support and maintenance",
-             icon: "📅"
-           },
-           {
-             title: "Dedicated Engagement",
-             subtitle: "(full-time contract)",
-             description: "Complete DevOps ownership and management",
-             icon: "🎯"
-           },
-           {
-             title: "Project-Based Work",
-             subtitle: "(fixed scope)",
-             description: "Specific project deliverables and timelines",
-             icon: "🚀"
-           }
-         ].map((service, i) => (
-           <div key={i} className="group relative rounded-3xl border-2 border-teal-500/40 bg-zinc-800/80 p-6 transition-all duration-300 hover:scale-105 hover:border-teal-400 hover:bg-zinc-800/90 hover:shadow-[0_0_24px_rgba(20,184,166,0.18)] overflow-hidden shadow-xl shadow-teal-900/30">
-             {/* Shine effect */}
-             <div className="absolute top-0 -inset-full h-full w-1/2 z-5 block transform -skew-x-12 bg-gradient-to-r from-transparent to-white opacity-40 group-hover:animate-shine" />
-             <div className="relative z-10 text-center">
-               <div className="text-3xl mb-3">{service.icon}</div>
-               <h3 className="text-lg font-semibold text-white mb-1">{service.title}</h3>
-               <p className="text-sm text-teal-400 mb-3">{service.subtitle}</p>
-               <p className="text-zinc-300 text-sm">{service.description}</p>
-             </div>
-           </div>
-         ))}
-       </div>
+      <ContactForm />
     </div>
   </section>
 );
@@ -1098,7 +1371,7 @@ const Contact = () => (
 const Footer = () => (
   <footer className="py-10 bg-zinc-950 border-t border-zinc-800">
     <div className="max-w-7xl mx-auto px-4 md:px-6 lg:px-8 flex flex-col md:flex-row items-center justify-between gap-4">
-      <p className="text-zinc-500 text-sm">© {new Date().getFullYear()} Vijay Shukla. All rights reserved.</p>
+      <p className="text-zinc-500 text-sm">© {new Date().getFullYear()} Vijay Shukla · {CONFIG.company}. All rights reserved.</p>
       <div className="flex items-center gap-3 text-zinc-400">
         <a href={CONFIG.github} className="hover:text-white">GitHub</a>
         <span>•</span>
@@ -1119,15 +1392,15 @@ export default function HyperionPortfolio() {
     <div className="min-h-screen bg-zinc-950 text-zinc-200">
       <NavBar />
       <Hero />
+      <Stats />
       <About />
       <Projects />
       <Skills />
-      {/* <SkillsMetrics /> */}
+      <Experience />
       <Showcase />
-      {/* <Blog /> */}
       <Testimonials />
       <AwardsCerts />
-
+      <Services />
       <Contact />
       <Footer />
     </div>
