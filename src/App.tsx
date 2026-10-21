@@ -396,6 +396,8 @@ const projects: Project[] = [
     impact: "Production launch with post-launch support; a security audit surfaced 24 findings (4 critical) with a prioritized fix plan; idle cloud resources cleaned up to cut spend.",
     tags: ["AWS", "RDS", "ECR", "CI/CD", "Grafana", "Loki", "Metabase", "Security Audit"],
     href: "#projects",
+    image: "/images/projects/commerce-platform.svg",
+    alt: "Diagram: mobile app and CRM calling an API on AWS with RDS, S3, ECR, monitoring and a security audit",
   },
   {
     title: "Self-hosted AI Assistant + WhatsApp Field-Ops Bot",
@@ -405,6 +407,8 @@ const projects: Project[] = [
     impact: "Standardized field reporting across sites in Hindi, Hinglish, and English, with sensitive data kept in-house.",
     tags: ["vLLM", "RAG", "LLM", "Node.js", "Twilio", "ERPNext", "Mattermost"],
     href: "#projects",
+    image: "/images/projects/ai-assistant.svg",
+    alt: "Diagram: WhatsApp chat flowing to a self-hosted GPU LLM that uses handbooks and logs requests in the ERP",
   },
   {
     title: "Group-wide HRMS on ERPNext / Frappe HR",
@@ -414,6 +418,8 @@ const projects: Project[] = [
     impact: "One HR platform for 5 companies; monthly payroll run end to end from a single system.",
     tags: ["ERPNext", "Frappe HR", "Biometric Sync", "Payroll", "Automation"],
     href: "#projects",
+    image: "/images/projects/hrms.svg",
+    alt: "Diagram: several company offices connected to one HRMS for attendance, leave, payroll and self-service",
   },
   {
     title: "Self-hosted Internal Platform & Security Tooling",
@@ -423,6 +429,8 @@ const projects: Project[] = [
     impact: "Lower hosting spend and one monitored, auditable stack, published through tunnels instead of open ports.",
     tags: ["Docker", "Cloudflare Tunnel", "Caddy", "Grafana", "Snipe-IT", "SonarQube", "DefectDojo"],
     href: "#projects",
+    image: "/images/projects/internal-platform.svg",
+    alt: "Diagram: team reaching self-hosted Docker tools through a secure tunnel",
   },
   {
     title: "Open Source: Session Pulse for Claude Code",
