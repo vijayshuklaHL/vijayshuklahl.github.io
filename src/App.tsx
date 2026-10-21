@@ -154,7 +154,7 @@ const PillButton = ({
     href={disabled ? undefined : href}
     aria-disabled={disabled}
     className={
-      "inline-flex items-center gap-2 rounded-2xl px-5 py-2.5 text-sm font-medium transition " +
+      "inline-flex items-center gap-2 whitespace-nowrap rounded-2xl px-5 py-2.5 text-sm font-medium transition " +
       (ghost
         ? "border border-zinc-700 bg-transparent text-zinc-200 hover:bg-zinc-800/60"
         : "bg-teal-500/90 hover:bg-teal-400 text-zinc-900") +
@@ -169,8 +169,8 @@ const PillButton = ({
 const NavBar = () => (
   <div className="sticky top-0 z-40 backdrop-blur supports-[backdrop-filter]:bg-zinc-900/60 bg-zinc-900/80 border-b border-zinc-800">
           <div className="max-w-7xl mx-auto px-4 md:px-6 lg:px-8 h-16 flex items-center justify-between">
-        <a href="#home" className="font-semibold tracking-tight text-white">Vijay Shukla</a>
-        <nav className="hidden md:flex items-center gap-8 text-zinc-300">
+        <a href="#home" className="font-semibold tracking-tight text-white sm:whitespace-nowrap">Vijay Shukla</a>
+        <nav className="hidden xl:flex items-center gap-8 text-zinc-300">
         <a href="#projects" className="hover:text-white">Projects</a>
         <a href="#skills" className="hover:text-white">Skills</a>
         <a href="#experience" className="hover:text-white">Experience</a>
@@ -178,10 +178,10 @@ const NavBar = () => (
         <a href="#services" className="hover:text-white">Services</a>
         <a href="#contact" className="hover:text-white">Contact</a>
       </nav>
-      <div className="flex items-center gap-3">
-        <a href={CONFIG.github} aria-label="GitHub" className="p-2 rounded-xl hover:bg-zinc-800"><Github className="h-5 w-5" /></a>
-        <a href={CONFIG.linkedin} aria-label="LinkedIn" className="p-2 rounded-xl hover:bg-zinc-800"><Linkedin className="h-5 w-5" /></a>
-        <a href={CONFIG.whatsapp}   target="_blank"   rel="noopener noreferrer"   aria-label="WhatsApp"   className="p-2 rounded-xl hover:bg-zinc-800">
+      <div className="flex items-center gap-0.5 sm:gap-3">
+        <a href={CONFIG.github} aria-label="GitHub" className="p-1.5 sm:p-2 rounded-xl hover:bg-zinc-800"><Github className="h-5 w-5" /></a>
+        <a href={CONFIG.linkedin} aria-label="LinkedIn" className="p-1.5 sm:p-2 rounded-xl hover:bg-zinc-800"><Linkedin className="h-5 w-5" /></a>
+        <a href={CONFIG.whatsapp}   target="_blank"   rel="noopener noreferrer"   aria-label="WhatsApp"   className="p-1.5 sm:p-2 rounded-xl hover:bg-zinc-800">
           <FaWhatsapp className="h-5 w-5 text-green-500" />
         </a>
         <span className="hidden sm:inline-flex">
@@ -1295,11 +1295,12 @@ const ContactForm = () => {
     const name = String(data.get("name") || "");
     const email = String(data.get("email") || "");
     const message = String(data.get("message") || "");
+    const phone = String(data.get("phone") || "").trim();
 
     // No Formspree ID configured yet → fall back to the visitor's email client.
     if (!CONFIG.formspreeId) {
       const subject = encodeURIComponent(`Portfolio enquiry from ${name}`);
-      const body = encodeURIComponent(`${message}\n\n— ${name} (${email})`);
+      const body = encodeURIComponent(`${message}\n\n— ${name} (${email}${phone ? `, ${phone}` : ""})`);
       window.location.href = `mailto:${CONFIG.emailAddress}?subject=${subject}&body=${body}`;
       return;
     }
@@ -1342,6 +1343,22 @@ const ContactForm = () => {
           <label htmlFor="email" className="block text-sm text-zinc-300 mb-1.5">Email</label>
           <input id="email" name="email" type="email" required placeholder="you@company.com" className={inputClass} />
         </div>
+      </div>
+      <div>
+        <label htmlFor="phone" className="block text-sm text-zinc-300 mb-1.5">
+          Contact number <span className="text-zinc-500">(optional)</span>
+        </label>
+        <input
+          id="phone"
+          name="phone"
+          type="tel"
+          inputMode="tel"
+          autoComplete="tel"
+          pattern="[0-9+\(\)\-\s]{7,20}"
+          title="Digits, spaces, +, - and brackets only"
+          placeholder="+91 98765 43210"
+          className={inputClass}
+        />
       </div>
       <div>
         <label htmlFor="message" className="block text-sm text-zinc-300 mb-1.5">Message</label>
