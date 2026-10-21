@@ -316,15 +316,13 @@ function OrbitingTiles() {
 // ---------- Stats / Metrics band ----------
 const stats = [
   { value: "3+", label: "Years in DevOps" },
-  { value: "50+", label: "iOS Apps Automated" },
-  { value: "5", label: "Companies on One HRMS" },
   { value: "40%", label: "Downtime Reduced" },
 ];
 
 const Stats = () => (
   <section className="py-12 bg-zinc-950 border-t border-zinc-800">
     <div className="max-w-7xl mx-auto px-4 md:px-6 lg:px-8">
-      <div className="grid grid-cols-2 md:grid-cols-4 gap-4 md:gap-6">
+      <div className="grid grid-cols-2 gap-4 md:gap-6 max-w-2xl mx-auto">
         {stats.map((s, i) => (
           <motion.div
             key={s.label}
