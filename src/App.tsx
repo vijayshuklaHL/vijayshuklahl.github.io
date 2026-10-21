@@ -2,7 +2,7 @@ import React, { useState, useEffect } from "react";
 
 function useTypewriter(words: string[], typeSpeed = 80, eraseSpeed = 40, delay = 1200) {
   const [wordIndex, setWordIndex] = useState(0);
-  const [displayed, setDisplayed] = useState("");
+  const [displayed, setDisplayed] = useState(words[0]);
   const [isErasing, setIsErasing] = useState(false);
 
   useEffect(() => {
@@ -36,7 +36,7 @@ function useTypewriter(words: string[], typeSpeed = 80, eraseSpeed = 40, delay =
 function TypewriterWords() {
   const word = useTypewriter(["Architecting", "Automating", "Securing"], 140, 80, 1800);
   return (
-    <span className="text-teal-400 mr-2" style={{ minWidth: "10ch", display: "inline-block" }}>{word}<span className="animate-pulse">_</span></span>
+    <span className="text-teal-400" style={{ minWidth: "10ch", display: "inline-block" }}>{word}<span aria-hidden="true" className="inline-block w-[0.55ch] h-[0.12em] ml-0.5 bg-teal-400 animate-pulse" /></span>
   );
 }
 import { motion } from "framer-motion";
@@ -53,20 +53,14 @@ import {
   KeyRound,
   Download,
   CheckCircle2,
+  Menu,
+  X,
   LineChart as IconLineChart,
 } from "lucide-react";
-import {
-  ResponsiveContainer,
-  RadialBarChart,
-  RadialBar,
-  PolarAngleAxis,
-  LineChart as ReLineChart,
-  Line,
-} from "recharts";
 import { FaWhatsapp } from "react-icons/fa";
 
 // ---------- SIMPLE CONFIG (edit these) ----------
-const CONFIG = {
+export const CONFIG = {
   github: "https://github.com/vijayshuklaHL",
   linkedin: "https://in.linkedin.com/in/vijay-shukla-108745223",
   email: "mailto:vijayshukla8416@gmail.com",
@@ -111,27 +105,32 @@ if (
 }
 
 // ---------- UI primitives ----------
-const SectionHeader = ({
+export const SectionHeader = ({
   kicker,
   title,
   subtitle,
+  level = 2,
 }: {
   kicker?: string;
   title: string;
   subtitle?: string;
-}) => (
+  level?: 1 | 2;
+}) => {
+  const Heading = level === 1 ? "h1" : "h2";
+  return (
   <div className="max-w-3xl mx-auto text-center mb-10">
     {kicker && (
       <p className="text-sm uppercase tracking-widest text-teal-400/80 mb-2">
         {kicker}
       </p>
     )}
-    <h2 className="text-3xl md:text-5xl font-semibold text-white mb-3">
+    <Heading className="text-3xl md:text-5xl font-semibold text-white mb-3">
       {title}
-    </h2>
+    </Heading>
     {subtitle && <p className="text-zinc-400 text-base md:text-lg">{subtitle}</p>}
   </div>
-);
+  );
+};
 
 const Badge = ({ children }: { children: React.ReactNode }) => (
   <span className="px-2.5 py-1 rounded-full bg-zinc-800/70 border border-zinc-700 text-zinc-300 text-xs tracking-wide">
@@ -166,37 +165,72 @@ const PillButton = ({
 );
 
 // ---------- Navigation ----------
-const NavBar = () => (
-  <div className="sticky top-0 z-40 backdrop-blur supports-[backdrop-filter]:bg-zinc-900/60 bg-zinc-900/80 border-b border-zinc-800">
-          <div className="max-w-7xl mx-auto px-4 md:px-6 lg:px-8 h-16 flex items-center justify-between">
-        <a href="#home" className="font-semibold tracking-tight text-white sm:whitespace-nowrap">Vijay Shukla</a>
-        <nav className="hidden xl:flex items-center gap-8 text-zinc-300">
-        <a href="#projects" className="hover:text-white">Projects</a>
-        <a href="#skills" className="hover:text-white">Skills</a>
-        <a href="#experience" className="hover:text-white">Experience</a>
-        <a href="#showcase" className="hover:text-white">Showcase</a>
-        <a href="#services" className="hover:text-white">Services</a>
-        <a href="#contact" className="hover:text-white">Contact</a>
-      </nav>
-      <div className="flex items-center gap-0.5 sm:gap-3">
-        <a href={CONFIG.github} aria-label="GitHub" className="p-1.5 sm:p-2 rounded-xl hover:bg-zinc-800"><Github className="h-5 w-5" /></a>
-        <a href={CONFIG.linkedin} aria-label="LinkedIn" className="p-1.5 sm:p-2 rounded-xl hover:bg-zinc-800"><Linkedin className="h-5 w-5" /></a>
-        <a href={CONFIG.whatsapp}   target="_blank"   rel="noopener noreferrer"   aria-label="WhatsApp"   className="p-1.5 sm:p-2 rounded-xl hover:bg-zinc-800">
-          <FaWhatsapp className="h-5 w-5 text-green-500" />
-        </a>
-        <span className="hidden sm:inline-flex">
-          <PillButton href={CONFIG.email}>Hire Me <ArrowRight className="h-4 w-4" /></PillButton>
-        </span>
-        <PillButton href="../Vijay_Shukla_Resume.pdf">
-          <span className="hidden sm:inline">Download </span>Resume <Download className="h-4 w-4" />
-        </PillButton>
+export const NAV_LINKS = [
+  { href: "/", label: "Home" },
+  { href: "/about/", label: "About" },
+  { href: "/projects/", label: "Projects" },
+  { href: "/services/", label: "Services" },
+  { href: "/contact/", label: "Contact" },
+];
+
+export const NavBar = ({ current }: { current: string }) => {
+  const [open, setOpen] = useState(false);
+  const linkClass = (href: string) =>
+    href === current ? "text-teal-300" : "text-zinc-300 hover:text-white";
+  return (
+    <header className="sticky top-0 z-40 backdrop-blur supports-[backdrop-filter]:bg-zinc-900/60 bg-zinc-900/80 border-b border-zinc-800">
+      <div className="max-w-7xl mx-auto px-4 md:px-6 lg:px-8 h-16 flex items-center justify-between">
+        <a href="/" className="font-semibold tracking-tight text-white sm:whitespace-nowrap">Vijay Shukla</a>
+        <nav aria-label="Main" className="hidden lg:flex items-center gap-7">
+          {NAV_LINKS.map((l) => (
+            <a key={l.href} href={l.href} aria-current={l.href === current ? "page" : undefined} className={linkClass(l.href)}>
+              {l.label}
+            </a>
+          ))}
+        </nav>
+        <div className="flex items-center gap-0.5 sm:gap-3">
+          <a href={CONFIG.github} aria-label="GitHub" className="p-1.5 sm:p-2 rounded-xl hover:bg-zinc-800"><Github className="h-5 w-5" /></a>
+          <a href={CONFIG.linkedin} aria-label="LinkedIn" className="p-1.5 sm:p-2 rounded-xl hover:bg-zinc-800"><Linkedin className="h-5 w-5" /></a>
+          <a href={CONFIG.whatsapp} target="_blank" rel="noopener noreferrer" aria-label="WhatsApp" className="p-1.5 sm:p-2 rounded-xl hover:bg-zinc-800">
+            <FaWhatsapp className="h-5 w-5 text-green-500" />
+          </a>
+          <span className="hidden md:inline-flex">
+            <PillButton href="/Vijay_Shukla_Resume.pdf">
+              Resume <Download className="h-4 w-4" />
+            </PillButton>
+          </span>
+          <button
+            type="button"
+            onClick={() => setOpen((o) => !o)}
+            aria-expanded={open}
+            aria-controls="mobile-menu"
+            aria-label={open ? "Close menu" : "Open menu"}
+            className="lg:hidden p-1.5 sm:p-2 rounded-xl text-zinc-200 hover:bg-zinc-800"
+          >
+            {open ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
+          </button>
+        </div>
       </div>
-    </div>
-  </div>
-);
+      {open && (
+        <nav id="mobile-menu" aria-label="Mobile" className="lg:hidden border-t border-zinc-800 bg-zinc-950/95">
+          <div className="max-w-7xl mx-auto px-4 md:px-6 py-3 flex flex-col">
+            {NAV_LINKS.map((l) => (
+              <a key={l.href} href={l.href} aria-current={l.href === current ? "page" : undefined} className={"py-3 border-b border-zinc-800/70 " + linkClass(l.href)}>
+                {l.label}
+              </a>
+            ))}
+            <a href="/Vijay_Shukla_Resume.pdf" className="py-3 text-zinc-300 hover:text-white inline-flex items-center gap-2">
+              Download Resume <Download className="h-4 w-4" />
+            </a>
+          </div>
+        </nav>
+      )}
+    </header>
+  );
+};
 
 // ---------- HERO: centered avatar + orbiting tiles ----------
-const Hero = () => (
+export const Hero = () => (
   <section id="home" className="relative py-20 md:py-28 lg:py-32 bg-gradient-to-b from-zinc-950 via-zinc-900 to-zinc-950">
     <div className="max-w-7xl mx-auto px-4 md:px-6 lg:px-8 flex flex-col lg:flex-row items-center justify-between gap-12">
       {/* Left copy */}
@@ -217,7 +251,7 @@ const Hero = () => (
           <span className="px-3 py-1 rounded-full bg-teal-500/10 text-teal-400 text-xs">Self-hosted AI</span>
         </div>
         <h1 className="text-4xl md:text-4xl font-bold tracking-tight text-white mb-6">
-          <TypewriterWords />across cloud, on-premise, and hybrid environments - so teams move faster and safer.
+          <TypewriterWords />{" "}across cloud, on-premise, and hybrid environments — so teams move faster and safer.
         </h1>
         <p className="text-zinc-400 text-lg mb-8">
           As CEO &amp; DevOps Engineer at {CONFIG.company}, I lead a team delivering
@@ -226,10 +260,10 @@ const Hero = () => (
           systems—and I stay hands-on, from the first pipeline to launch-day support.
         </p>
         <div className="flex flex-wrap gap-4">
-          <a href="#projects" className="px-6 py-3 rounded-2xl bg-teal-500/90 hover:bg-teal-400 text-zinc-900 font-medium inline-flex items-center gap-2">
+          <a href="/projects/" className="px-6 py-3 rounded-2xl bg-teal-500/90 hover:bg-teal-400 text-zinc-900 font-medium inline-flex items-center gap-2">
             View My Projects <ArrowRight className="h-4 w-4" />
           </a>
-          <a href="#contact" className="px-6 py-3 rounded-2xl border border-zinc-700 text-zinc-200 hover:bg-zinc-800 inline-flex items-center gap-2">
+          <a href="/contact/" className="px-6 py-3 rounded-2xl border border-zinc-700 text-zinc-200 hover:bg-zinc-800 inline-flex items-center gap-2">
             Let’s Work Together →
           </a>
         </div>
@@ -320,7 +354,7 @@ const stats = [
   { value: "40%", label: "Downtime Reduced" },
 ];
 
-const Stats = () => (
+export const Stats = () => (
   <section className="py-12 bg-zinc-950 border-t border-zinc-800">
     <div className="max-w-7xl mx-auto px-4 md:px-6 lg:px-8">
       <div className="grid grid-cols-2 gap-4 md:gap-6 max-w-2xl mx-auto">
@@ -343,13 +377,14 @@ const Stats = () => (
 );
 
 // ---------- About ----------
-const About = () => (
+export const About = ({ level = 2, title = "Vijay Shukla" }: { level?: 1 | 2; title?: string }) => (
   <section className="py-16 bg-zinc-950/95 border-t border-zinc-800">
     <div className="max-w-6xl mx-auto px-4 md:px-6 lg:px-8 grid md:grid-cols-3 gap-8 items-center">
       <div className="md:col-span-2">
         <SectionHeader
           kicker="About"
-          title="Vijay Shukla"
+          title={title}
+          level={level}
           subtitle="CEO & DevOps Engineer at iDefender IT Services — focused on automation, reliability, cost efficiency, and secure delivery."
         />
         <p className="text-zinc-300 leading-relaxed">
@@ -377,135 +412,150 @@ const About = () => (
 
 // ---------- Projects ----------
 type Project = {
+  slug: string;
   title: string;
   category: string;
   challenge: string;
   solution: string;
   impact: string;
   tags: string[];
-  href: string;
+  link?: string; // external link (opens in a new tab)
   image?: string; // optional: cards without media show their tags on a gradient
   alt?: string;
 };
 
-const projects: Project[] = [
+export const projects: Project[] = [
   {
+    slug: "commerce-platform",
     title: "B2B Commerce Platform: Cloud Build-out & Production Launch",
     category: "Cloud & DevSecOps",
     challenge: "A B2B retail distributor needed its CRM, mobile-app APIs, and legacy data moved onto a secure, observable cloud platform.",
     solution: "Built dev/staging/prod on AWS (RDS PostgreSQL, S3, ECR, CI pipelines), ran a phased legacy data migration, added daily AWS Backup, cAdvisor/Loki/Grafana monitoring, and Metabase dashboards exposed to AI tools via MCP behind Cloudflare Access.",
     impact: "Production launch with post-launch support; a security audit surfaced 24 findings (4 critical) with a prioritized fix plan; idle cloud resources cleaned up to cut spend.",
     tags: ["AWS", "RDS", "ECR", "CI/CD", "Grafana", "Loki", "Metabase", "Security Audit"],
-    href: "#projects",
     image: "/images/projects/commerce-platform.svg",
     alt: "Diagram: mobile app and CRM calling an API on AWS with RDS, S3, ECR, monitoring and a security audit",
   },
   {
+    slug: "self-hosted-ai-assistant",
     title: "Self-hosted AI Assistant + WhatsApp Field-Ops Bot",
     category: "AI & Automation",
     challenge: "A construction group’s site teams needed quick answers and simple daily reporting—without sending company data to public AI services.",
     solution: "On-prem LLM assistant (vLLM on GPU, Qwen2.5-14B) with RAG over company handbooks inside the team chat, plus a Twilio WhatsApp bot that syncs staff KYC onboarding, payment and material requests, and daily site updates into ERPNext.",
     impact: "Standardized field reporting across sites in Hindi, Hinglish, and English, with sensitive data kept in-house.",
     tags: ["vLLM", "RAG", "LLM", "Node.js", "Twilio", "ERPNext", "Mattermost"],
-    href: "#projects",
     image: "/images/projects/ai-assistant.svg",
     alt: "Diagram: WhatsApp chat flowing to a self-hosted GPU LLM that uses handbooks and logs requests in the ERP",
   },
   {
+    slug: "group-hrms",
     title: "Group-wide HRMS on ERPNext / Frappe HR",
     category: "ERP & HR Automation",
     challenge: "Five group companies across several office locations needed one HR system with reliable attendance and payroll.",
     solution: "Frappe HR with biometric attendance sync, geo-fenced check-in, leave policies and approvals, payroll with salary-slip emails, per-company branding, and an employee self-service portal.",
     impact: "One HR platform for 5 companies; monthly payroll run end to end from a single system.",
     tags: ["ERPNext", "Frappe HR", "Biometric Sync", "Payroll", "Automation"],
-    href: "#projects",
     image: "/images/projects/hrms.svg",
     alt: "Diagram: several company offices connected to one HRMS for attendance, leave, payroll and self-service",
   },
   {
+    slug: "internal-platform",
     title: "Self-hosted Internal Platform & Security Tooling",
     category: "Platform & Security",
     challenge: "Cut hosting costs while getting visibility and control across the company’s internal services.",
     solution: "Moved team chat from EKS to an on-prem server; set up Prometheus/Grafana/Loki/Blackbox monitoring with chat alerting; self-hosted OpenProject, Snipe-IT asset inventory, and Strapi CMS on Docker behind Caddy and Cloudflare Tunnel; added SonarQube + DefectDojo for AppSec.",
     impact: "Lower hosting spend and one monitored, auditable stack, published through tunnels instead of open ports.",
     tags: ["Docker", "Cloudflare Tunnel", "Caddy", "Grafana", "Snipe-IT", "SonarQube", "DefectDojo"],
-    href: "#projects",
     image: "/images/projects/internal-platform.svg",
     alt: "Diagram: team reaching self-hosted Docker tools through a secure tunnel",
   },
   {
+    slug: "session-pulse",
     title: "Open Source: Session Pulse for Claude Code",
     category: "Open Source",
     challenge: "Developers running several AI coding sessions had no simple way to see what each was doing or where their time went.",
     solution: "A Python package with a local dashboard and tray indicator: live sessions, token use by model, active hours, a to-do board, and AI-generated follow-ups.",
     impact: "Published on PyPI under MIT, with CI on Python 3.11–3.13.",
     tags: ["Python", "PyPI", "GitHub Actions", "Open Source"],
-    href: "https://github.com/vijayshuklaHL/sessionpulse",
+    link: "https://github.com/vijayshuklaHL/sessionpulse",
     image: "/images/projects/session-pulse.jpg",
     alt: "Session Pulse dashboard showing live sessions and token usage",
   },
   {
+    slug: "eks-optimization-dr",
     title: "AWS EKS Infra Optimization + DR",
     category: "Kubernetes & DR",
     challenge: "SaaS workloads needed reliable ingress, backups, and alerting on EKS.",
     solution: "Improved ingress, added Velero backups, tuned Prometheus/Alertmanager, GitLab CI pipelines.",
     impact: "Higher reliability and DR readiness with better observability.",
     tags: ["EKS", "Velero", "Prometheus", "Alertmanager", "GitLab CI"],
-    href: "#case-eks",
     image: "/images/projects/eks-dr.gif",
     alt: "Grafana/EKS visual with Velero backups",
   },
   {
+    slug: "fastlane-ios-cicd",
     title: "Fastlane + GitHub Actions: 50+ iOS Apps to TestFlight",
     category: "CI/CD",
     challenge: "Manual deployment across 50+ apps was slow and error-prone.",
     solution: "End-to-end CI/CD with Fastlane, GitHub Actions, signed builds, lane conventions, reusable workflows.",
     impact: "Release time: hours → minutes. 100% consistency across apps.",
     tags: ["GitHub Actions", "Fastlane", "iOS", "CI/CD"],
-    href: "#case-fastlane",
     image: "/images/projects/fastlane-gha.gif",
     alt: "GitHub Actions run and Fastlane output to TestFlight",
   },
   {
+    slug: "central-monitoring",
     title: "Company-wide Central Monitoring & Logging",
     category: "Observability",
     challenge: "Fragmented observability across servers and services.",
     solution: "Prometheus + Grafana + Loki + Promtail with exporters and SLO-based alerting.",
     impact: "Downtime −40%, incident detection +70%.",
     tags: ["Prometheus", "Grafana", "Loki", "Promtail"],
-    href: "#case-observability",
     image: "/images/projects/observability.png",
     alt: "Grafana dashboard and Loki logs",
   },
   {
+    slug: "vault-multi-cluster",
     title: "Multi-Cluster K8s Secret Management with Vault",
     category: "Secrets Management",
     challenge: "Secret sprawl and inconsistent auth across clusters.",
     solution: "Vault with multi-cluster auth, JWT/Kubernetes methods, standardized secret engines.",
     impact: "Simplified secrets mgmt; audit-friendly; safer deploys.",
     tags: ["Vault", "Kubernetes", "Security"],
-    href: "#case-vault",
     image: "/images/projects/vault-multicluster.png",
     alt: "Vault UI with Kubernetes/JWT auth method",
   },
 ];
 
-const Projects = () => (
+export const Projects = ({
+  level = 2,
+  featured = 0,
+  title = "Selected Work",
+}: {
+  level?: 1 | 2;
+  featured?: number; // >0: show only the first N cards, linking to the projects page
+  title?: string;
+}) => (
   <section id="projects" className="py-20 bg-zinc-950">
     <div className="max-w-7xl mx-auto px-4 md:px-6 lg:px-8">
       <SectionHeader
         kicker="Case Studies"
-        title="Selected Work"
+        title={title}
+        level={level}
         subtitle="Impact-driven projects across cloud, AI, automation, and security — each told as Challenge → Solution → Impact."
       />
       <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-        {projects.map((p, i) => (
-          <motion.a
-            key={i}
-            href={p.href}
-            {...(p.href.startsWith("http") ? { target: "_blank", rel: "noopener noreferrer" } : {})}
+        {(featured ? projects.slice(0, featured) : projects).map((p) => {
+          const href = p.link ?? (featured ? `/projects/#${p.slug}` : undefined);
+          const Card: any = href ? motion.a : motion.article;
+          return (
+          <Card
+            key={p.slug}
+            id={featured ? undefined : p.slug}
+            href={href}
+            {...(p.link ? { target: "_blank", rel: "noopener noreferrer" } : {})}
             whileHover={{ y: -4 }}
-            className="group rounded-3xl border-2 border-teal-500/40 bg-zinc-800/80 p-6 hover:border-teal-400 hover:bg-zinc-800/90 transition shadow-xl shadow-teal-900/30"
+            className="group scroll-mt-24 rounded-3xl border-2 border-teal-500/40 bg-zinc-800/80 p-6 hover:border-teal-400 hover:bg-zinc-800/90 transition shadow-xl shadow-teal-900/30"
           >
             {/* Media per-project; cards without an image get a tag mosaic */}
             <div className="h-36 w-full rounded-2xl border border-zinc-800 mb-4 overflow-hidden bg-gradient-to-br from-teal-900/40 via-zinc-800 to-zinc-900">
@@ -545,15 +595,23 @@ const Projects = () => (
                 <Badge key={t}>{t}</Badge>
               ))}
             </div>
-          </motion.a>
-        ))}
+          </Card>
+          );
+        })}
       </div>
+      {featured > 0 && (
+        <div className="mt-10 text-center">
+          <a href="/projects/" className="inline-flex items-center gap-2 rounded-2xl px-6 py-3 text-sm font-medium border border-zinc-700 text-zinc-200 hover:bg-zinc-800">
+            View all projects <ArrowRight className="h-4 w-4" />
+          </a>
+        </div>
+      )}
     </div>
   </section>
 );
 
 // ---------- Skills ----------
-const Skills = () => (
+export const Skills = () => (
   <section id="skills" className="py-20 bg-zinc-950/95 border-t border-zinc-800">
     <div className="max-w-7xl mx-auto px-4 md:px-6 lg:px-8">
       <SectionHeader
@@ -631,7 +689,7 @@ const experience = [
   },
 ];
 
-const Experience = () => (
+export const Experience = () => (
   <section id="experience" className="py-20 bg-zinc-950 border-t border-zinc-800">
     <div className="max-w-4xl mx-auto px-4 md:px-6 lg:px-8">
       <SectionHeader
@@ -756,7 +814,7 @@ const Experience = () => (
 // };
 
 // ---------- Showcase ----------
-const Showcase = () => {
+export const Showcase = () => {
   const [activeIndex, setActiveIndex] = React.useState(0);
   const [isPaused, setIsPaused] = React.useState(false);
   
@@ -1065,7 +1123,7 @@ const testimonials = [
   },
 ];
 
-const Testimonials = () => (
+export const Testimonials = () => (
   <section className="py-16 bg-zinc-950">
     <div className="max-w-5xl mx-auto px-4 md:px-6 lg:px-8">
       <SectionHeader kicker="What People Say" title="Testimonials" />
@@ -1128,7 +1186,7 @@ const certificates = [
   // Add more certificates as needed
 ];
 
-const AwardsCerts = () => (
+export const AwardsCerts = () => (
   <section className="py-16 bg-zinc-950/95 border-t border-zinc-800">
     <div className="max-w-7xl mx-auto px-4 md:px-6 lg:px-8">
       <SectionHeader kicker="Recognition" title="Awards & Certifications" />
@@ -1218,12 +1276,13 @@ const engagementModels = [
   },
 ];
 
-const Services = () => (
+export const Services = ({ level = 2, compact = false }: { level?: 1 | 2; compact?: boolean }) => (
   <section id="services" className="py-20 bg-zinc-950/95 border-t border-zinc-800">
     <div className="max-w-7xl mx-auto px-4 md:px-6 lg:px-8">
       <SectionHeader
         kicker="What I Offer"
         title="Services"
+        level={level}
         subtitle="DevOps, cloud, and security expertise — delivered through the engagement model that fits your team."
       />
 
@@ -1246,6 +1305,14 @@ const Services = () => (
         ))}
       </div>
 
+      {compact ? (
+        <div className="mt-10 text-center">
+          <a href="/services/" className="inline-flex items-center gap-2 rounded-2xl px-6 py-3 text-sm font-medium border border-zinc-700 text-zinc-200 hover:bg-zinc-800">
+            Services &amp; engagement models <ArrowRight className="h-4 w-4" />
+          </a>
+        </div>
+      ) : (
+      <>
       {/* Engagement models */}
       <h3 className="text-center text-zinc-200 text-lg font-medium mt-14 mb-6">
         Flexible engagement models
@@ -1266,6 +1333,8 @@ const Services = () => (
           </div>
         ))}
       </div>
+      </>
+      )}
     </div>
   </section>
 );
@@ -1378,10 +1447,10 @@ const ContactForm = () => {
   );
 };
 
-const Contact = () => (
+export const Contact = ({ level = 2 }: { level?: 1 | 2 }) => (
   <section id="contact" className="py-20 bg-zinc-950/95 border-t border-zinc-800">
     <div className="max-w-3xl mx-auto px-4 md:px-6 lg:px-8 text-center">
-      <SectionHeader kicker="Let’s Talk" title="Ready to scale your infrastructure with confidence?" subtitle="Tell me about your challenges. I’ll bring the automation, reliability, and speed." />
+      <SectionHeader level={level} kicker="Let’s Talk" title="Ready to scale your infrastructure with confidence?" subtitle="Tell me about your challenges. I’ll bring the automation, reliability, and speed." />
       <div className="flex flex-wrap items-center justify-center gap-3 mb-8">
         <PillButton href={CONFIG.email}><Mail className="h-4 w-4" /> Email Me</PillButton>
         <a
@@ -1399,41 +1468,36 @@ const Contact = () => (
   </section>
 );
 
-const Footer = () => (
+export const Footer = () => (
   <footer className="py-10 bg-zinc-950 border-t border-zinc-800">
-    <div className="max-w-7xl mx-auto px-4 md:px-6 lg:px-8 flex flex-col md:flex-row items-center justify-between gap-4">
-      <p className="text-zinc-500 text-sm">© {new Date().getFullYear()} Vijay Shukla · {CONFIG.company}. All rights reserved.</p>
-      <div className="flex items-center gap-3 text-zinc-400">
+    <div className="max-w-7xl mx-auto px-4 md:px-6 lg:px-8 flex flex-col md:flex-row items-center justify-between gap-6">
+      <p className="text-zinc-500 text-sm text-center md:text-left">© {new Date().getFullYear()} Vijay Shukla · {CONFIG.company}. All rights reserved.</p>
+      <nav aria-label="Footer" className="flex flex-wrap items-center justify-center gap-x-5 gap-y-2 text-sm text-zinc-400">
+        {NAV_LINKS.map((l) => (
+          <a key={l.href} href={l.href} className="hover:text-white">{l.label}</a>
+        ))}
         <a href={CONFIG.github} className="hover:text-white">GitHub</a>
-        <span>•</span>
         <a href={CONFIG.linkedin} className="hover:text-white">LinkedIn</a>
-        <span>•</span>
-        <a href={CONFIG.whatsapp} target="_blank" rel="noopener noreferrer" className="hover:text-green-500 flex items-center gap-1">
-          WhatsApp
-        </a>
-        {/* <span>•</span> */}
-        {/* <a href="#blog" className="hover:text-white">Blog</a> */}
-      </div>
+        <a href={CONFIG.whatsapp} target="_blank" rel="noopener noreferrer" className="hover:text-green-500">WhatsApp</a>
+      </nav>
     </div>
   </footer>
 );
 
-export default function HyperionPortfolio() {
-  return (
-    <div className="min-h-screen bg-zinc-950 text-zinc-200">
-      <NavBar />
-      <Hero />
-      <Stats />
-      <About />
-      <Projects />
-      <Skills />
-      <Experience />
-      <Showcase />
-      <Testimonials />
-      <AwardsCerts />
-      <Services />
-      <Contact />
-      <Footer />
+// ---------- Call to action band ----------
+export const CallToAction = () => (
+  <section className="py-16 bg-gradient-to-b from-zinc-950 to-zinc-900 border-t border-zinc-800">
+    <div className="max-w-3xl mx-auto px-4 md:px-6 lg:px-8 text-center">
+      <h2 className="text-2xl md:text-4xl font-semibold text-white mb-3">Have an infrastructure, AI, or security project in mind?</h2>
+      <p className="text-zinc-400 mb-8">Tell me what you’re building and I’ll reply with how I’d approach it.</p>
+      <div className="flex flex-wrap items-center justify-center gap-3">
+        <a href="/contact/" className="inline-flex items-center gap-2 rounded-2xl px-6 py-3 text-sm font-medium bg-teal-500/90 hover:bg-teal-400 text-zinc-900">
+          Start a conversation <ArrowRight className="h-4 w-4" />
+        </a>
+        <PillButton href={CONFIG.whatsapp} ghost>
+          <FaWhatsapp className="h-4 w-4 text-green-500" /> WhatsApp
+        </PillButton>
+      </div>
     </div>
-  );
-}
+  </section>
+);
