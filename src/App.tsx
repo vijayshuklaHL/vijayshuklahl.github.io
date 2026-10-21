@@ -1042,61 +1042,55 @@ const Showcase = () => {
 //   </section>
 // );
 // ---------- Testimonials ----------
+const testimonials = [
+  {
+    quote:
+      "You’re a super star ⭐. All tickets have been closed and everyone is so excited. The Confluence pages are master class.",
+    author: "Client, DevOps & AI training engagement",
+  },
+];
+
 const Testimonials = () => (
-  <section className="py-20 bg-zinc-950">
-    <div className="max-w-7xl mx-auto px-4 md:px-6 lg:px-8">
+  <section className="py-16 bg-zinc-950">
+    <div className="max-w-5xl mx-auto px-4 md:px-6 lg:px-8">
       <SectionHeader kicker="What People Say" title="Testimonials" />
 
-      <div className="grid md:grid-cols-3 gap-6">
-        {/* Native testimonials */}
-        {[
-          {
-            quote:
-              "You’re a super star ⭐. All tickets have been closed and everyone is so excited. The Confluence pages are master class.",
-            author: "Client, DevOps & AI training engagement",
-          },
-          // {
-          //   quote:
-          //     "Hyperion automated our pipeline, reducing release cycles by 70%.",
-          //   author: "Engineering Manager",
-          // },
-          // {
-          //   quote:
-          //     "Thanks to his monitoring stack, we never miss downtime alerts.",
-          //   author: "CTO",
-          // },
-        ].map((t, i) => (
-          <div
+      <div className="grid md:grid-cols-2 gap-6">
+        {testimonials.map((t, i) => (
+          <figure
             key={i}
-            className="rounded-3xl border-2 border-teal-500/40 bg-zinc-800/80 p-6 hover:border-teal-400 hover:bg-zinc-800/90 hover:shadow-xl transition shadow-xl shadow-teal-900/30"
+            className="rounded-3xl border-2 border-teal-500/40 bg-zinc-800/80 p-6 flex flex-col justify-center hover:border-teal-400 hover:bg-zinc-800/90 transition shadow-xl shadow-teal-900/30"
           >
-            <p className="text-zinc-200">“{t.quote}”</p>
-            <p className="mt-4 text-zinc-400 text-sm">— {t.author}</p>
-          </div>
+            <span aria-hidden className="text-5xl leading-none text-teal-400/60 font-serif">“</span>
+            <blockquote className="text-zinc-100 text-lg leading-relaxed -mt-2">{t.quote}</blockquote>
+            <figcaption className="mt-4 text-zinc-400 text-sm">— {t.author}</figcaption>
+          </figure>
         ))}
 
-        {/* LinkedIn testimonial card */}
-  <div className="rounded-3xl border-2 border-teal-500/40 bg-zinc-800/80 p-6 hover:border-teal-400 hover:bg-zinc-800/90 hover:shadow-xl transition shadow-xl shadow-teal-900/30">
-          <a
-            href="https://www.linkedin.com/posts/thinksys-inc_employeerecognition-devops-automation-activity-7374064774873014272-9KfY?utm_source=share&utm_medium=member_desktop&rcm=ACoAADgsKlgBaJpuJGJra0UVSFys5jcP7EwPiYM"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="block"
-          >
-            {/* Screenshot preview of LinkedIn post (save screenshot as /images/linkedin-testimonial.png) */}
-            <img
-              src="/images/showcase/linkedin-testimonial.png"
-              alt="LinkedIn testimonial preview"
-              className="rounded-xl mb-3 border border-zinc-800"
-            />
-            <p className="text-zinc-300 text-sm mb-2">
-              Read the full recommendation on LinkedIn →
+        {/* LinkedIn recognition: compact horizontal card */}
+        <a
+          href="https://www.linkedin.com/posts/thinksys-inc_employeerecognition-devops-automation-activity-7374064774873014272-9KfY?utm_source=share&utm_medium=member_desktop&rcm=ACoAADgsKlgBaJpuJGJra0UVSFys5jcP7EwPiYM"
+          target="_blank"
+          rel="noopener noreferrer"
+          className="group rounded-3xl border-2 border-teal-500/40 bg-zinc-800/80 p-5 flex gap-5 items-center hover:border-teal-400 hover:bg-zinc-800/90 transition shadow-xl shadow-teal-900/30"
+        >
+          <img
+            src="/images/showcase/linkedin-testimonial.png"
+            alt="ThinkSys Employee Spotlight post recognising Vijay Shukla"
+            loading="lazy"
+            className="w-28 sm:w-36 shrink-0 rounded-xl border border-zinc-700"
+          />
+          <div>
+            <p className="text-xs uppercase tracking-widest text-teal-400/80 mb-1">ThinkSys · Employee Spotlight</p>
+            <p className="text-zinc-200 text-sm leading-relaxed">
+              Formally recognised for outstanding performance, ownership, and reliability as a DevOps Engineer.
             </p>
-            <span className="inline-flex items-center gap-2 text-teal-300 hover:text-teal-200 text-sm font-medium">
+            <p className="mt-2 text-zinc-400 text-sm">— Vikas S., DevOps Manager</p>
+            <span className="mt-3 inline-flex items-center gap-2 text-teal-300 group-hover:text-teal-200 text-sm font-medium">
               <Linkedin className="h-4 w-4" /> View on LinkedIn
             </span>
-          </a>
-        </div>
+          </div>
+        </a>
       </div>
     </div>
   </section>
