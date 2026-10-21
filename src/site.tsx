@@ -69,9 +69,9 @@ export const routes: Route[] = [
   {
     path: "/",
     name: "Home",
-    title: "Vijay Shukla — DevOps Engineer & CEO, iDefender IT Services",
+    title: "Vijay Shukla — DevOps & Cloud Security Engineer",
     description:
-      "Vijay Shukla, CEO & DevOps Engineer at iDefender IT Services: secure, automated infrastructure on AWS, Kubernetes, CI/CD, observability and self-hosted AI.",
+      "Vijay Shukla, DevOps and cloud security engineer: secure, automated infrastructure on AWS, Kubernetes, CI/CD, observability, and self-hosted AI.",
     body: () => (
       <>
         <Hero />
@@ -96,9 +96,9 @@ export const routes: Route[] = [
   {
     path: "/about/",
     name: "About",
-    title: "About Vijay Shukla — DevOps Engineer & CEO",
+    title: "About Vijay Shukla — DevOps & Cloud Security Engineer",
     description:
-      "Experience, skills and certifications of Vijay Shukla: DevOps at ThinkSys (EKS, GitOps, iOS CI/CD), then CEO & DevOps Engineer at iDefender IT Services.",
+      "Experience, skills and certifications of Vijay Shukla: DevOps at ThinkSys (EKS, GitOps, iOS CI/CD), now leading cloud, security and AI delivery as a CEO.",
     body: () => (
       <>
         <About level={1} title="About Vijay Shukla" />

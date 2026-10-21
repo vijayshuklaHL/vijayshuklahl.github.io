@@ -69,7 +69,7 @@ export const CONFIG = {
   profileImg: "/images/profile.jpg",
   workshopImg: "/images/workshop.jpg",
   company: "iDefender IT Services Pvt Ltd",
-  role: "CEO & DevOps Engineer",
+  role: "DevOps & Cloud Security Engineer", // personal headline; the CEO title lives in Experience
   // Formspree form ID; if emptied, the form falls back to opening the visitor's email client.
   formspreeId: "xqpevrlj",
 };
@@ -236,7 +236,7 @@ export const Hero = () => (
       {/* Left copy */}
       <div className="max-w-2xl">
         <p className="text-sm md:text-base text-teal-400 font-medium mb-4">
-          {CONFIG.role} · <span className="text-zinc-300">{CONFIG.company}</span>
+          {CONFIG.role}
         </p>
         <div className="flex flex-wrap gap-2 mb-6">
           <span className="px-3 py-1 rounded-full bg-teal-500/10 text-teal-400 text-xs">DevOps</span>
@@ -254,8 +254,8 @@ export const Hero = () => (
           <TypewriterWords />{" "}across cloud, on-premise, and hybrid environments — so teams move faster and safer.
         </h1>
         <p className="text-zinc-400 text-lg mb-8">
-          As CEO &amp; DevOps Engineer at {CONFIG.company}, I lead a team delivering
-          secure, automated platforms across cloud, on-premise, and hybrid environments.
+          I design and run secure, automated platforms across cloud, on-premise, and
+          hybrid environments.
           My work spans AWS, Kubernetes, CI/CD, observability, self-hosted AI, and ERP
           systems—and I stay hands-on, from the first pipeline to launch-day support.
         </p>
@@ -385,10 +385,10 @@ export const About = ({ level = 2, title = "Vijay Shukla" }: { level?: 1 | 2; ti
           kicker="About"
           title={title}
           level={level}
-          subtitle="CEO & DevOps Engineer at iDefender IT Services — focused on automation, reliability, cost efficiency, and secure delivery."
+          subtitle="DevOps & cloud security engineer — focused on automation, reliability, cost efficiency, and secure delivery."
         />
         <p className="text-zinc-300 leading-relaxed">
-          Since February 2026 I’ve led <span className="text-zinc-100 font-medium">{CONFIG.company}</span>, a DevOps, cloud, and security services company. In that role I’ve taken a B2B commerce platform to production on AWS, built a self-hosted AI assistant that works in Hindi and English, rolled out one HR system across <span className="font-medium text-zinc-100">five companies</span>, and moved our own tooling onto a monitored, self-hosted stack. I also mentor our interns and maintain an open-source developer tool, Session Pulse.
+          Since February 2026 I’ve been CEO &amp; DevOps Engineer at <span className="text-zinc-100 font-medium">{CONFIG.company}</span>, a DevOps, cloud, and security services company. In that role I’ve taken a B2B commerce platform to production on AWS, built a self-hosted AI assistant that works in Hindi and English, rolled out one HR system across <span className="font-medium text-zinc-100">five companies</span>, and moved the company’s own tooling onto a monitored, self-hosted stack. I also mentor interns and maintain an open-source developer tool, Session Pulse.
         </p>
         <p className="text-zinc-400 mt-3 text-sm">
           Before that, at ThinkSys Software (Aug 2023 – Feb 2026), I provisioned Amazon EKS with secure networking and GitOps, automated <span className="text-zinc-200">50+ iOS app</span> releases with Fastlane + GitHub Actions, built centralized observability with Prometheus/Grafana/Loki, and trained 10+ engineers on Kubernetes. Awards: “Hero of the Cluster” (×3), Customer Delight.
@@ -1475,7 +1475,7 @@ export const Contact = ({ level = 2 }: { level?: 1 | 2 }) => (
 export const Footer = () => (
   <footer className="py-10 bg-zinc-950 border-t border-zinc-800">
     <div className="max-w-7xl mx-auto px-4 md:px-6 lg:px-8 flex flex-col md:flex-row items-center justify-between gap-6">
-      <p className="text-zinc-500 text-sm text-center md:text-left">© {new Date().getFullYear()} Vijay Shukla · {CONFIG.company}. All rights reserved.</p>
+      <p className="text-zinc-500 text-sm text-center md:text-left">© {new Date().getFullYear()} Vijay Shukla. All rights reserved.</p>
       <nav aria-label="Footer" className="flex flex-wrap items-center justify-center gap-x-5 gap-y-2 text-sm text-zinc-400">
         {NAV_LINKS.map((l) => (
           <a key={l.href} href={l.href} className="hover:text-white">{l.label}</a>
