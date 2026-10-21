@@ -16,6 +16,7 @@ import {
   Contact,
   Footer,
   CallToAction,
+  ContactPrompt,
 } from "./App";
 
 // ---------- Routes, page content and per-page SEO ----------
@@ -212,6 +213,7 @@ export const Page = ({ route }: { route: Route }) => (
     <NavBar current={route.path} />
     <main>{route.body()}</main>
     <Footer />
+    {route.path !== "/contact/" && <ContactPrompt />}
   </div>
 );
 

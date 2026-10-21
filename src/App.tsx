@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect, useId, useRef } from "react";
 
 function useTypewriter(words: string[], typeSpeed = 80, eraseSpeed = 40, delay = 1200) {
   const [wordIndex, setWordIndex] = useState(0);
@@ -39,7 +39,7 @@ function TypewriterWords() {
     <span className="text-teal-400" style={{ minWidth: "10ch", display: "inline-block" }}>{word}<span aria-hidden="true" className="inline-block w-[0.55ch] h-[0.12em] ml-0.5 bg-teal-400 animate-pulse" /></span>
   );
 }
-import { motion } from "framer-motion";
+import { motion, AnimatePresence } from "framer-motion";
 import {
   ArrowRight,
   Github,
@@ -856,11 +856,12 @@ export const Showcase = () => {
   // Keyboard navigation
   React.useEffect(() => {
     const handleKeyPress = (e: KeyboardEvent) => {
-      // Leave typing in form fields alone (space, arrows) and skip modified keys.
+      // Leave typing in form fields, buttons, links and dialogs alone; skip modified keys.
       const target = e.target as HTMLElement | null;
       if (
         e.altKey || e.ctrlKey || e.metaKey ||
-        (target && (target.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(target.tagName)))
+        (target && (target.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(target.tagName))) ||
+        (target && target.closest?.("button, a, [role=button], dialog"))
       ) {
         return;
       }
@@ -1341,7 +1342,7 @@ export const Services = ({ level = 2, compact = false }: { level?: 1 | 2; compac
 
 // ---------- Contact & Footer ----------
 // const Contact = () => (
-//   <section id="contact" className="py-20 bg-zinc-950/95 border-t border-zinc-800">
+//   <section id="contact" data-contact-form className="py-20 bg-zinc-950/95 border-t border-zinc-800">
 //     <div className="max-w-3xl mx-auto px-4 md:px-6 lg:px-8 text-center">
 //       <SectionHeader kicker="Let’s Talk" title="Ready to scale your infrastructure with confidence?" subtitle="Tell me about your challenges. I’ll bring the automation, reliability, and speed." />
 //       <div className="flex flex-wrap items-center justify-center gap-3">
@@ -1351,8 +1352,9 @@ export const Services = ({ level = 2, compact = false }: { level?: 1 | 2; compac
 //   </section>
 // );
 
-const ContactForm = () => {
+export const ContactForm = ({ source = "contact-page", rows = 5 }: { source?: string; rows?: number }) => {
   const [status, setStatus] = useState<"idle" | "submitting" | "success" | "error">("idle");
+  const uid = useId(); // unique per form, so several forms can share a page
 
   const inputClass =
     "w-full rounded-2xl bg-zinc-900/70 border border-zinc-700 px-4 py-3 text-sm text-zinc-100 placeholder-zinc-500 outline-none focus:border-teal-400 focus:ring-1 focus:ring-teal-400/50 transition";
@@ -1403,22 +1405,24 @@ const ContactForm = () => {
       onSubmit={handleSubmit}
       className="rounded-3xl border-2 border-teal-500/40 bg-zinc-800/80 p-6 md:p-8 text-left shadow-xl shadow-teal-900/30 space-y-4"
     >
+      {/* Tells you which form on the site the enquiry came from. */}
+      <input type="hidden" name="source" value={source} />
       <div className="grid sm:grid-cols-2 gap-4">
         <div>
-          <label htmlFor="name" className="block text-sm text-zinc-300 mb-1.5">Name</label>
-          <input id="name" name="name" type="text" required placeholder="Your name" className={inputClass} />
+          <label htmlFor={`${uid}-name`} className="block text-sm text-zinc-300 mb-1.5">Name</label>
+          <input id={`${uid}-name`} name="name" autoComplete="name" type="text" required placeholder="Your name" className={inputClass} />
         </div>
         <div>
-          <label htmlFor="email" className="block text-sm text-zinc-300 mb-1.5">Email</label>
-          <input id="email" name="email" type="email" required placeholder="you@company.com" className={inputClass} />
+          <label htmlFor={`${uid}-email`} className="block text-sm text-zinc-300 mb-1.5">Email</label>
+          <input id={`${uid}-email`} name="email" autoComplete="email" type="email" required placeholder="you@company.com" className={inputClass} />
         </div>
       </div>
       <div>
-        <label htmlFor="phone" className="block text-sm text-zinc-300 mb-1.5">
+        <label htmlFor={`${uid}-phone`} className="block text-sm text-zinc-300 mb-1.5">
           Contact number <span className="text-zinc-500">(optional)</span>
         </label>
         <input
-          id="phone"
+          id={`${uid}-phone`}
           name="phone"
           type="tel"
           inputMode="tel"
@@ -1430,8 +1434,8 @@ const ContactForm = () => {
         />
       </div>
       <div>
-        <label htmlFor="message" className="block text-sm text-zinc-300 mb-1.5">Message</label>
-        <textarea id="message" name="message" required rows={5} placeholder="Tell me about your infrastructure challenge…" className={inputClass} />
+        <label htmlFor={`${uid}-message`} className="block text-sm text-zinc-300 mb-1.5">Message</label>
+        <textarea id={`${uid}-message`} name="message" required rows={rows} placeholder="Tell me about your infrastructure challenge…" className={inputClass} />
       </div>
       {status === "error" && (
         <p className="text-sm text-red-400">Something went wrong. Please email me directly at {CONFIG.emailAddress}.</p>
@@ -1486,18 +1490,157 @@ export const Footer = () => (
 
 // ---------- Call to action band ----------
 export const CallToAction = () => (
-  <section className="py-16 bg-gradient-to-b from-zinc-950 to-zinc-900 border-t border-zinc-800">
-    <div className="max-w-3xl mx-auto px-4 md:px-6 lg:px-8 text-center">
-      <h2 className="text-2xl md:text-4xl font-semibold text-white mb-3">Have an infrastructure, AI, or security project in mind?</h2>
-      <p className="text-zinc-400 mb-8">Tell me what you’re building and I’ll reply with how I’d approach it.</p>
-      <div className="flex flex-wrap items-center justify-center gap-3">
-        <a href="/contact/" className="inline-flex items-center gap-2 rounded-2xl px-6 py-3 text-sm font-medium bg-teal-500/90 hover:bg-teal-400 text-zinc-900">
-          Start a conversation <ArrowRight className="h-4 w-4" />
-        </a>
-        <PillButton href={CONFIG.whatsapp} ghost>
-          <FaWhatsapp className="h-4 w-4 text-green-500" /> WhatsApp
-        </PillButton>
+  <section id="get-in-touch" data-contact-form className="py-16 md:py-20 bg-gradient-to-b from-zinc-950 to-zinc-900 border-t border-zinc-800">
+    <div className="max-w-6xl mx-auto px-4 md:px-6 lg:px-8 grid lg:grid-cols-5 gap-10 items-start">
+      <div className="lg:col-span-2 text-center lg:text-left lg:pt-4">
+        <p className="text-sm uppercase tracking-widest text-teal-400/80 mb-2">Get in touch</p>
+        <h2 className="text-2xl md:text-4xl font-semibold text-white mb-3">Have an infrastructure, AI, or security project in mind?</h2>
+        <p className="text-zinc-400 mb-6">Tell me what you’re building and I’ll reply with how I’d approach it.</p>
+        <div className="flex flex-wrap items-center justify-center lg:justify-start gap-3">
+          <PillButton href={CONFIG.whatsapp} ghost>
+            <FaWhatsapp className="h-4 w-4 text-green-500" /> WhatsApp
+          </PillButton>
+          <PillButton href={CONFIG.email} ghost>
+            <Mail className="h-4 w-4" /> {CONFIG.emailAddress}
+          </PillButton>
+        </div>
+      </div>
+      <div className="lg:col-span-3">
+        <ContactForm source="call-to-action" rows={4} />
       </div>
     </div>
   </section>
 );
+
+// ---------- Contact prompt: slides in after some scrolling, opens the form in a dialog ----------
+const PROMPT_KEY = "contactPromptDismissed";
+const readDismissed = () => {
+  try {
+    return sessionStorage.getItem(PROMPT_KEY) === "1";
+  } catch {
+    return false;
+  }
+};
+const rememberDismissed = () => {
+  try {
+    sessionStorage.setItem(PROMPT_KEY, "1");
+  } catch {
+    /* storage unavailable: the prompt may show again on the next page */
+  }
+};
+
+export const ContactPrompt = () => {
+  const [visible, setVisible] = useState(false);
+  const [open, setOpen] = useState(false);
+  const formInView = useRef(false);
+  const dialogRef = useRef<HTMLDialogElement>(null);
+
+  useEffect(() => {
+    if (readDismissed()) return;
+    // Show once the visitor has scrolled ~30% of the page, but not while an
+    // on-page contact form is already on screen, and never after a dismissal.
+    const update = () => {
+      const max = document.documentElement.scrollHeight - window.innerHeight;
+      const scrolled = max > 0 ? window.scrollY / max : 0;
+      setVisible(scrolled > 0.3 && !formInView.current && !readDismissed());
+    };
+    const inView = new Set<Element>();
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((e) => (e.isIntersecting ? inView.add(e.target) : inView.delete(e.target)));
+      formInView.current = inView.size > 0;
+      update();
+    });
+    document.querySelectorAll("[data-contact-form]").forEach((el) => io.observe(el));
+    const onScroll = update;
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      io.disconnect();
+    };
+  }, []);
+
+  useEffect(() => {
+    if (open) dialogRef.current?.showModal();
+  }, [open]);
+
+  const dismiss = () => {
+    rememberDismissed();
+    setVisible(false);
+  };
+  const openForm = () => {
+    rememberDismissed();
+    setVisible(false);
+    setOpen(true);
+  };
+
+  return (
+    <>
+      <AnimatePresence>
+        {visible && (
+          <motion.aside
+            aria-label="Contact Vijay"
+            initial={{ opacity: 0, y: 24 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: 24 }}
+            transition={{ duration: 0.3 }}
+            className="fixed z-50 bottom-4 left-4 right-4 sm:left-auto sm:right-6 sm:bottom-6 sm:w-96 rounded-3xl border-2 border-teal-500/50 bg-zinc-900/95 backdrop-blur p-5 shadow-2xl shadow-teal-900/40"
+          >
+            <button
+              type="button"
+              onClick={dismiss}
+              aria-label="Dismiss"
+              className="absolute top-3 right-3 p-1.5 rounded-xl text-zinc-400 hover:text-white hover:bg-zinc-800"
+            >
+              <X className="h-4 w-4" />
+            </button>
+            <p className="text-white font-semibold pr-8">Have a project in mind?</p>
+            <p className="text-zinc-400 text-sm mt-1 pr-6">Tell me what you’re building. Cloud, DevSecOps, CI/CD, or self-hosted AI.</p>
+            <div className="mt-4 flex flex-wrap gap-2">
+              <button
+                type="button"
+                onClick={openForm}
+                className="inline-flex items-center gap-2 rounded-2xl px-5 py-2.5 text-sm font-medium bg-teal-500/90 hover:bg-teal-400 text-zinc-900"
+              >
+                <MessageCircle className="h-4 w-4" /> Send a message
+              </button>
+              <PillButton href={CONFIG.whatsapp} ghost>
+                <FaWhatsapp className="h-4 w-4 text-green-500" /> WhatsApp
+              </PillButton>
+            </div>
+          </motion.aside>
+        )}
+      </AnimatePresence>
+
+      {open && (
+        <dialog
+          ref={dialogRef}
+          aria-labelledby="contact-dialog-title"
+          onClose={() => setOpen(false)}
+          onClick={(e) => {
+            // Click on the backdrop (outside the panel) closes the dialog.
+            if (e.target === e.currentTarget) dialogRef.current?.close();
+          }}
+          className="w-[calc(100%-2rem)] max-w-xl max-h-[calc(100dvh-2rem)] overflow-y-auto rounded-3xl border-0 bg-transparent p-0 text-zinc-200 backdrop:bg-black/70 backdrop:backdrop-blur-sm"
+        >
+          <div className="relative">
+            <div className="flex items-start justify-between gap-4 px-1 pb-3">
+              <div>
+                <h2 id="contact-dialog-title" className="text-xl font-semibold text-white">Send me a message</h2>
+                <p className="text-zinc-400 text-sm mt-1">I’ll reply by email, or on the number you leave.</p>
+              </div>
+              <button
+                type="button"
+                onClick={() => dialogRef.current?.close()}
+                aria-label="Close"
+                className="p-2 rounded-xl text-zinc-300 hover:text-white hover:bg-zinc-800"
+              >
+                <X className="h-5 w-5" />
+              </button>
+            </div>
+            <ContactForm source="popup" rows={4} />
+          </div>
+        </dialog>
+      )}
+    </>
+  );
+};
