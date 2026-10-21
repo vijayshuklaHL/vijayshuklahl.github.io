@@ -1050,6 +1050,11 @@ const Testimonials = () => (
       <div className="grid md:grid-cols-3 gap-6">
         {/* Native testimonials */}
         {[
+          {
+            quote:
+              "You’re a super star ⭐. All tickets have been closed and everyone is so excited. The Confluence pages are master class.",
+            author: "Client, DevOps & AI training engagement",
+          },
           // {
           //   quote:
           //     "Hyperion automated our pipeline, reducing release cycles by 70%.",
