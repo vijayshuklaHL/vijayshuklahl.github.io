@@ -379,7 +379,7 @@ const About = () => (
 // ---------- Projects ----------
 type Project = {
   title: string;
-  org: string;
+  category: string;
   challenge: string;
   solution: string;
   impact: string;
@@ -392,7 +392,7 @@ type Project = {
 const projects: Project[] = [
   {
     title: "B2B Commerce Platform: Cloud Build-out & Production Launch",
-    org: "iDefender",
+    category: "Cloud & DevSecOps",
     challenge: "A B2B retail distributor needed its CRM, mobile-app APIs, and legacy data moved onto a secure, observable cloud platform.",
     solution: "Built dev/staging/prod on AWS (RDS PostgreSQL, S3, ECR, CI pipelines), ran a phased legacy data migration, added daily AWS Backup, cAdvisor/Loki/Grafana monitoring, and Metabase dashboards exposed to AI tools via MCP behind Cloudflare Access.",
     impact: "Production launch with post-launch support; a security audit surfaced 24 findings (4 critical) with a prioritized fix plan; idle cloud resources cleaned up to cut spend.",
@@ -401,7 +401,7 @@ const projects: Project[] = [
   },
   {
     title: "Self-hosted AI Assistant + WhatsApp Field-Ops Bot",
-    org: "iDefender",
+    category: "AI & Automation",
     challenge: "A construction group’s site teams needed quick answers and simple daily reporting—without sending company data to public AI services.",
     solution: "On-prem LLM assistant (vLLM on GPU, Qwen2.5-14B) with RAG over company handbooks inside the team chat, plus a Twilio WhatsApp bot that syncs staff KYC onboarding, payment and material requests, and daily site updates into ERPNext.",
     impact: "Standardized field reporting across sites in Hindi, Hinglish, and English, with sensitive data kept in-house.",
@@ -410,7 +410,7 @@ const projects: Project[] = [
   },
   {
     title: "Group-wide HRMS on ERPNext / Frappe HR",
-    org: "iDefender",
+    category: "ERP & HR Automation",
     challenge: "Five group companies across several office locations needed one HR system with reliable attendance and payroll.",
     solution: "Frappe HR with biometric attendance sync, geo-fenced check-in, leave policies and approvals, payroll with salary-slip emails, per-company branding, and an employee self-service portal.",
     impact: "One HR platform for 5 companies; monthly payroll run end to end from a single system.",
@@ -419,7 +419,7 @@ const projects: Project[] = [
   },
   {
     title: "Self-hosted Internal Platform & Security Tooling",
-    org: "iDefender",
+    category: "Platform & Security",
     challenge: "Cut hosting costs while getting visibility and control across the company’s internal services.",
     solution: "Moved team chat from EKS to an on-prem server; set up Prometheus/Grafana/Loki/Blackbox monitoring with chat alerting; self-hosted OpenProject, Snipe-IT asset inventory, and Strapi CMS on Docker behind Caddy and Cloudflare Tunnel; added SonarQube + DefectDojo for AppSec.",
     impact: "Lower hosting spend and one monitored, auditable stack, published through tunnels instead of open ports.",
@@ -428,7 +428,7 @@ const projects: Project[] = [
   },
   {
     title: "Open Source: Session Pulse for Claude Code",
-    org: "Open Source",
+    category: "Open Source",
     challenge: "Developers running several AI coding sessions had no simple way to see what each was doing or where their time went.",
     solution: "A Python package with a local dashboard and tray indicator: live sessions, token use by model, active hours, a to-do board, and AI-generated follow-ups.",
     impact: "Published on PyPI under MIT, with CI on Python 3.11–3.13.",
@@ -439,7 +439,7 @@ const projects: Project[] = [
   },
   {
     title: "AWS EKS Infra Optimization + DR",
-    org: "ThinkSys",
+    category: "Kubernetes & DR",
     challenge: "SaaS workloads needed reliable ingress, backups, and alerting on EKS.",
     solution: "Improved ingress, added Velero backups, tuned Prometheus/Alertmanager, GitLab CI pipelines.",
     impact: "Higher reliability and DR readiness with better observability.",
@@ -450,7 +450,7 @@ const projects: Project[] = [
   },
   {
     title: "Fastlane + GitHub Actions: 50+ iOS Apps to TestFlight",
-    org: "ThinkSys",
+    category: "CI/CD",
     challenge: "Manual deployment across 50+ apps was slow and error-prone.",
     solution: "End-to-end CI/CD with Fastlane, GitHub Actions, signed builds, lane conventions, reusable workflows.",
     impact: "Release time: hours → minutes. 100% consistency across apps.",
@@ -461,7 +461,7 @@ const projects: Project[] = [
   },
   {
     title: "Company-wide Central Monitoring & Logging",
-    org: "ThinkSys",
+    category: "Observability",
     challenge: "Fragmented observability across servers and services.",
     solution: "Prometheus + Grafana + Loki + Promtail with exporters and SLO-based alerting.",
     impact: "Downtime −40%, incident detection +70%.",
@@ -472,7 +472,7 @@ const projects: Project[] = [
   },
   {
     title: "Multi-Cluster K8s Secret Management with Vault",
-    org: "ThinkSys",
+    category: "Secrets Management",
     challenge: "Secret sprawl and inconsistent auth across clusters.",
     solution: "Vault with multi-cluster auth, JWT/Kubernetes methods, standardized secret engines.",
     impact: "Simplified secrets mgmt; audit-friendly; safer deploys.",
@@ -489,7 +489,7 @@ const Projects = () => (
       <SectionHeader
         kicker="Case Studies"
         title="Selected Work"
-        subtitle="Recent work at iDefender, open source, and earlier DevOps delivery at ThinkSys — each told as Challenge → Solution → Impact."
+        subtitle="Impact-driven projects across cloud, AI, automation, and security — each told as Challenge → Solution → Impact."
       />
       <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
         {projects.map((p, i) => (
@@ -526,7 +526,7 @@ const Projects = () => (
               )}
             </div>
 
-            <p className="text-xs uppercase tracking-widest text-teal-400/80 mb-1">{p.org}</p>
+            <p className="text-xs uppercase tracking-widest text-teal-400/80 mb-1">{p.category}</p>
             <h3 className="text-lg font-semibold text-white group-hover:text-teal-300">
               {p.title}
             </h3>
