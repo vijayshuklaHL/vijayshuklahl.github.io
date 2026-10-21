@@ -52,6 +52,7 @@ import {
   ServerCog,
   KeyRound,
   Download,
+  CheckCircle2,
   LineChart as IconLineChart,
 } from "lucide-react";
 import {
@@ -797,6 +798,14 @@ const Showcase = () => {
   // Keyboard navigation
   React.useEffect(() => {
     const handleKeyPress = (e: KeyboardEvent) => {
+      // Leave typing in form fields alone (space, arrows) and skip modified keys.
+      const target = e.target as HTMLElement | null;
+      if (
+        e.altKey || e.ctrlKey || e.metaKey ||
+        (target && (target.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(target.tagName)))
+      ) {
+        return;
+      }
       if (e.key === 'ArrowLeft') {
         e.preventDefault();
         setActiveIndex((prev) => (prev - 1 + showcaseItems.length) % showcaseItems.length);
@@ -1312,7 +1321,7 @@ const ContactForm = () => {
   if (status === "success") {
     return (
       <div className="rounded-3xl border-2 border-teal-500/40 bg-zinc-800/80 p-8 text-center shadow-xl shadow-teal-900/30">
-        <div className="text-4xl mb-3">✅</div>
+        <CheckCircle2 className="h-10 w-10 text-teal-400 mx-auto mb-3" aria-hidden />
         <h3 className="text-white font-semibold text-lg">Thanks — message sent!</h3>
         <p className="text-zinc-400 text-sm mt-2">I’ll get back to you shortly.</p>
       </div>
