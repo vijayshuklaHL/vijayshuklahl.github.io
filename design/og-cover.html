@@ -1,0 +1,62 @@
+<!doctype html>
+<!-- Source for public/images/og-cover.jpg (1200x630 link preview). Re-render with:
+     google-chrome --headless=new --hide-scrollbars --allow-file-access-from-files --window-size=1200,800 --screenshot=og.png design/og-cover.html
+     then crop the top 1200x630 and save as public/images/og-cover.jpg. -->
+<html>
+<head>
+<meta charset="utf-8">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { width: 1200px; height: 630px; overflow: hidden; }
+  body {
+    font-family: "Noto Sans", Inter, "Segoe UI", system-ui, sans-serif;
+    color: #e4e4e7;
+    background:
+      radial-gradient(circle at 78% 50%, rgba(20,184,166,.22) 0, rgba(20,184,166,0) 38%),
+      linear-gradient(135deg, #0c2a28 0%, #17171a 55%, #0e0e10 100%);
+    position: relative;
+  }
+  .dots {
+    position: absolute; inset: 0;
+    background-image: radial-gradient(rgba(20,184,166,.16) 1.4px, transparent 1.4px);
+    background-size: 26px 26px;
+  }
+  .frame { position: absolute; inset: 28px; border: 2px solid rgba(20,184,166,.35); border-radius: 36px; }
+  .copy { position: absolute; left: 84px; top: 0; bottom: 0; width: 640px; display: flex; flex-direction: column; justify-content: center; }
+  .kicker { color: #5eead4; font-size: 22px; letter-spacing: 6px; text-transform: uppercase; font-weight: 600; margin-bottom: 18px; }
+  h1 { font-size: 78px; line-height: 1.02; font-weight: 800; color: #fff; letter-spacing: -1px; }
+  .role { margin-top: 18px; font-size: 34px; font-weight: 600; color: #2dd4bf; }
+  .chips { margin-top: 34px; display: flex; flex-wrap: wrap; gap: 12px; max-width: 600px; }
+  .chip { padding: 9px 18px; border-radius: 999px; border: 1.5px solid rgba(20,184,166,.45); background: rgba(24,24,27,.8); color: #d4d4d8; font-size: 21px; }
+  .url { position: absolute; left: 84px; bottom: 62px; font-size: 22px; color: #a1a1aa; letter-spacing: .5px; }
+  .url b { color: #5eead4; font-weight: 600; }
+  .visual { position: absolute; right: 150px; top: 50%; width: 360px; height: 360px; transform: translateY(-50%); }
+  .ring { position: absolute; border-radius: 50%; border: 2px dashed rgba(20,184,166,.35); }
+  .r1 { inset: -34px; } .r2 { inset: 22px; border-color: rgba(52,211,153,.28); }
+  .photo { position: absolute; inset: 52px; border-radius: 50%; background: url("../public/images/profile.webp") center/cover; box-shadow: 0 0 0 4px rgba(45,212,191,.75), 0 20px 60px rgba(0,0,0,.5); }
+  .tile { position: absolute; padding: 8px 14px; border-radius: 14px; background: rgba(39,39,42,.92); border: 1.5px solid #3f3f46; font-size: 15px; letter-spacing: 2.5px; font-weight: 600; color: #e4e4e7; }
+  .t1 { left: 128px; top: -52px; } .t2 { right: -78px; top: 70px; } .t3 { right: -64px; bottom: 54px; }
+  .t4 { left: 124px; bottom: -52px; } .t5 { left: -34px; bottom: 70px; } .t6 { left: -30px; top: 66px; }
+</style>
+</head>
+<body>
+  <div class="dots"></div>
+  <div class="frame"></div>
+  <div class="copy">
+    <p class="kicker">Portfolio</p>
+    <h1>Vijay Shukla</h1>
+    <p class="role">DevOps &amp; Cloud Security Engineer</p>
+    <div class="chips">
+      <span class="chip">AWS</span><span class="chip">Kubernetes</span><span class="chip">CI/CD</span>
+      <span class="chip">Observability</span><span class="chip">DevSecOps</span><span class="chip">Self-hosted AI</span>
+    </div>
+  </div>
+  <p class="url"><b>vijayshuklahl.github.io</b></p>
+  <div class="visual">
+    <div class="ring r1"></div><div class="ring r2"></div>
+    <div class="photo"></div>
+    <span class="tile t1">BUILD</span><span class="tile t2">RELEASE</span><span class="tile t3">OPERATE</span>
+    <span class="tile t4">MONITOR</span><span class="tile t5">SECURE</span><span class="tile t6">SECRETS</span>
+  </div>
+</body>
+</html>

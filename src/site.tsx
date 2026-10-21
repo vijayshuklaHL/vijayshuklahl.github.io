@@ -21,7 +21,8 @@ import {
 
 // ---------- Routes, page content and per-page SEO ----------
 export const SITE = "https://vijayshuklahl.github.io";
-const OG_IMAGE = `${SITE}/images/profile.jpg`;
+const OG_IMAGE = `${SITE}/images/og-cover.jpg`; // 1200x630, source in design/og-cover.html
+const PROFILE_IMAGE = `${SITE}/images/profile.jpg`;
 
 export type Route = {
   path: string; // always with a trailing slash, e.g. "/about/"
@@ -38,7 +39,7 @@ const person = {
   "@id": `${SITE}/#person`,
   name: "Vijay Shukla",
   url: `${SITE}/`,
-  image: OG_IMAGE,
+  image: PROFILE_IMAGE,
   jobTitle: CONFIG.role,
   worksFor: { "@type": "Organization", name: CONFIG.company },
   sameAs: [CONFIG.github, CONFIG.linkedin],
@@ -238,7 +239,10 @@ export function renderHead(r: Route): string {
     `<meta property="og:title" content="${t}" />`,
     `<meta property="og:description" content="${d}" />`,
     `<meta property="og:image" content="${OG_IMAGE}" />`,
-    `<meta property="og:image:alt" content="Vijay Shukla, ${esc(CONFIG.role)}" />`,
+    `<meta property="og:image:type" content="image/jpeg" />`,
+    `<meta property="og:image:width" content="1200" />`,
+    `<meta property="og:image:height" content="630" />`,
+    `<meta property="og:image:alt" content="Vijay Shukla, ${esc(CONFIG.role)}: AWS, Kubernetes, CI/CD, observability, DevSecOps, self-hosted AI" />`,
     `<meta property="og:locale" content="en_US" />`,
     `<meta name="twitter:card" content="summary_large_image" />`,
     `<meta name="twitter:title" content="${t}" />`,

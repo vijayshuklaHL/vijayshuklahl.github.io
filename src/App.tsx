@@ -55,6 +55,14 @@ import {
   CheckCircle2,
   Menu,
   X,
+  Pause,
+  Play,
+  ChevronLeft,
+  ChevronRight,
+  Zap,
+  CalendarClock,
+  Target,
+  Rocket,
   LineChart as IconLineChart,
 } from "lucide-react";
 import { FaWhatsapp } from "react-icons/fa";
@@ -66,8 +74,8 @@ export const CONFIG = {
   email: "mailto:vijayshukla8416@gmail.com",
   emailAddress: "vijayshukla8416@gmail.com",
   whatsapp: "https://wa.me/+918416992273",
-  profileImg: "/images/profile.jpg",
-  workshopImg: "/images/workshop.jpg",
+  profileImg: "/images/profile.webp",
+  workshopImg: "/images/workshop.webp",
   company: "iDefender IT Services Pvt Ltd",
   role: "DevOps & Cloud Security Engineer", // personal headline; the CEO title lives in Experience
   // Formspree form ID; if emptied, the form falls back to opening the visitor's email client.
@@ -420,7 +428,8 @@ type Project = {
   impact: string;
   tags: string[];
   link?: string; // external link (opens in a new tab)
-  image?: string; // optional: cards without media show their tags on a gradient
+  image?: string;
+  video?: string; // short muted loop; `image` is its poster // optional: cards without media show their tags on a gradient
   alt?: string;
 };
 
@@ -478,7 +487,7 @@ export const projects: Project[] = [
     impact: "Published on PyPI under MIT, with CI on Python 3.11–3.13.",
     tags: ["Python", "PyPI", "GitHub Actions", "Open Source"],
     link: "https://github.com/vijayshuklaHL/sessionpulse",
-    image: "/images/projects/session-pulse.jpg",
+    image: "/images/projects/session-pulse.webp",
     alt: "Session Pulse dashboard showing live sessions and token usage",
   },
   {
@@ -489,7 +498,8 @@ export const projects: Project[] = [
     solution: "Improved ingress, added Velero backups, tuned Prometheus/Alertmanager, GitLab CI pipelines.",
     impact: "Higher reliability and DR readiness with better observability.",
     tags: ["EKS", "Velero", "Prometheus", "Alertmanager", "GitLab CI"],
-    image: "/images/projects/eks-dr.gif",
+    image: "/images/projects/eks-dr-poster.webp",
+    video: "/images/projects/eks-dr.mp4",
     alt: "Grafana/EKS visual with Velero backups",
   },
   {
@@ -500,7 +510,7 @@ export const projects: Project[] = [
     solution: "End-to-end CI/CD with Fastlane, GitHub Actions, signed builds, lane conventions, reusable workflows.",
     impact: "Release time: hours → minutes. 100% consistency across apps.",
     tags: ["GitHub Actions", "Fastlane", "iOS", "CI/CD"],
-    image: "/images/projects/fastlane-gha.gif",
+    image: "/images/projects/fastlane-gha.webp",
     alt: "GitHub Actions run and Fastlane output to TestFlight",
   },
   {
@@ -511,7 +521,7 @@ export const projects: Project[] = [
     solution: "Prometheus + Grafana + Loki + Promtail with exporters and SLO-based alerting.",
     impact: "Downtime −40%, incident detection +70%.",
     tags: ["Prometheus", "Grafana", "Loki", "Promtail"],
-    image: "/images/projects/observability.png",
+    image: "/images/projects/observability.webp",
     alt: "Grafana dashboard and Loki logs",
   },
   {
@@ -522,7 +532,7 @@ export const projects: Project[] = [
     solution: "Vault with multi-cluster auth, JWT/Kubernetes methods, standardized secret engines.",
     impact: "Simplified secrets mgmt; audit-friendly; safer deploys.",
     tags: ["Vault", "Kubernetes", "Security"],
-    image: "/images/projects/vault-multicluster.png",
+    image: "/images/projects/vault-multicluster.webp",
     alt: "Vault UI with Kubernetes/JWT auth method",
   },
 ];
@@ -559,7 +569,19 @@ export const Projects = ({
           >
             {/* Media per-project; cards without an image get a tag mosaic */}
             <div className="h-36 w-full rounded-2xl border border-zinc-800 mb-4 overflow-hidden bg-gradient-to-br from-teal-900/40 via-zinc-800 to-zinc-900">
-              {p.image ? (
+              {p.video ? (
+                <video
+                  src={p.video}
+                  poster={p.image}
+                  aria-label={p.alt}
+                  autoPlay
+                  muted
+                  loop
+                  playsInline
+                  preload="metadata"
+                  className="h-full w-full object-cover"
+                />
+              ) : p.image ? (
                 <img
                   src={p.image}
                   alt={p.alt}
@@ -817,69 +839,45 @@ export const Experience = () => (
 export const Showcase = () => {
   const [activeIndex, setActiveIndex] = React.useState(0);
   const [isPaused, setIsPaused] = React.useState(false);
-  
+  const [isHovered, setIsHovered] = React.useState(false);
+
+  // Respect "reduce motion": start paused for visitors who asked for less animation.
+  React.useEffect(() => {
+    if (window.matchMedia?.("(prefers-reduced-motion: reduce)").matches) setIsPaused(true);
+  }, []);
+
   const showcaseItems = [
     {
       title: "Grafana Dashboard Excellence",
       description: "Centralized monitoring with SLO-based alerting that reduced downtime by 40%",
-      image: "/images/showcase/grafana-dashboard.png",
-      alt: "Grafana dashboard showing system metrics and alerts",
-      icon: "📊"
+      image: "/images/showcase/grafana-dashboard.webp",
+      alt: "Grafana dashboard showing system metrics and alerts"
     },
     {
       title: "ArgoCD GitOps Pipeline",
       description: "Automated deployment pipeline with drift detection and rollback capabilities",
-      image: "/images/showcase/argocd-sync.png", 
-      alt: "ArgoCD interface showing successful sync status",
-      icon: "🚀"
+      image: "/images/showcase/argocd-sync.webp", 
+      alt: "ArgoCD interface showing successful sync status"
     },
     {
       title: "Gitlab DevSecOps Automation",
       description: "End-to-end CI/CD pipeline that reduced release time from hours to minutes",
-      image: "/images/showcase/gitlab-pipeline.png",
-      alt: "Gitlab DevSecOps Pipeline workflow run with successful deployment",
-      icon: "⚡"
+      image: "/images/showcase/gitlab-pipeline.webp",
+      alt: "Gitlab DevSecOps Pipeline workflow run with successful deployment"
     }
   ];
 
   // Auto-rotate carousel
   React.useEffect(() => {
-    if (isPaused) return;
+    if (isPaused || isHovered) return;
 
     const interval = setInterval(() => {
       setActiveIndex((prev) => (prev + 1) % showcaseItems.length);
     }, 4000); // Change every 4 seconds
 
     return () => clearInterval(interval);
-  }, [isPaused, showcaseItems.length]);
+  }, [isPaused, isHovered, showcaseItems.length]);
 
-  // Keyboard navigation
-  React.useEffect(() => {
-    const handleKeyPress = (e: KeyboardEvent) => {
-      // Leave typing in form fields, buttons, links and dialogs alone; skip modified keys.
-      const target = e.target as HTMLElement | null;
-      if (
-        e.altKey || e.ctrlKey || e.metaKey ||
-        (target && (target.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(target.tagName))) ||
-        (target && target.closest?.("button, a, [role=button], dialog"))
-      ) {
-        return;
-      }
-      if (e.key === 'ArrowLeft') {
-        e.preventDefault();
-        setActiveIndex((prev) => (prev - 1 + showcaseItems.length) % showcaseItems.length);
-      } else if (e.key === 'ArrowRight') {
-        e.preventDefault();
-        setActiveIndex((prev) => (prev + 1) % showcaseItems.length);
-      } else if (e.key === ' ') {
-        e.preventDefault();
-        setIsPaused(prev => !prev);
-      }
-    };
-
-    window.addEventListener('keydown', handleKeyPress);
-    return () => window.removeEventListener('keydown', handleKeyPress);
-  }, [showcaseItems.length]);
 
   const goToNext = () => {
     setActiveIndex((prev) => (prev + 1) % showcaseItems.length);
@@ -887,9 +885,20 @@ export const Showcase = () => {
   const goToPrev = () => {
     setActiveIndex((prev) => (prev - 1 + showcaseItems.length) % showcaseItems.length);
   };
+  // Arrow keys switch slides only while the carousel has focus, so they still scroll the page elsewhere.
+  const onKeyDown = (e: React.KeyboardEvent) => {
+    if (e.altKey || e.ctrlKey || e.metaKey) return;
+    if (e.key === "ArrowLeft") {
+      e.preventDefault();
+      goToPrev();
+    } else if (e.key === "ArrowRight") {
+      e.preventDefault();
+      goToNext();
+    }
+  };
 
   return (
-    <section id="showcase" className="py-20 bg-zinc-950">
+    <section id="showcase" className="py-20 bg-zinc-950 overflow-x-clip">
       <div className="max-w-7xl mx-auto px-4 md:px-6 lg:px-8">
         <SectionHeader 
           kicker="Proof" 
@@ -897,7 +906,20 @@ export const Showcase = () => {
           subtitle="Visual demonstrations of my work and achievements." 
         />
         
-        <div className="relative h-[700px] flex items-center justify-center group">
+        <div
+          className="relative h-[520px] md:h-[640px] flex items-center justify-center group rounded-3xl outline-none focus-visible:ring-2 focus-visible:ring-teal-400/70"
+          role="region"
+          aria-roledescription="carousel"
+          aria-label="Showcase screenshots"
+          tabIndex={0}
+          onKeyDown={onKeyDown}
+          onMouseEnter={() => setIsHovered(true)}
+          onMouseLeave={() => setIsHovered(false)}
+          onFocus={() => setIsHovered(true)}
+          onBlur={(e) => {
+            if (!e.currentTarget.contains(e.relatedTarget as Node)) setIsHovered(false);
+          }}
+        >
           {/* Background depth pattern */}
           <div className="absolute inset-0 pointer-events-none opacity-20">
             <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_50%,rgba(20,184,166,0.1)_0%,transparent_50%)]"></div>
@@ -915,9 +937,11 @@ export const Showcase = () => {
               className="p-2 rounded-full bg-zinc-800/80 border border-zinc-700 text-zinc-300 hover:text-white hover:bg-zinc-700/80 transition-colors cursor-pointer"
               whileHover={{ scale: 1.1 }}
               whileTap={{ scale: 0.9 }}
-              title={isPaused ? "Resume auto-play" : "Pause auto-play"}
+              aria-label={isPaused ? "Play slideshow" : "Pause slideshow"}
+              aria-pressed={isPaused}
+              title={isPaused ? "Play" : "Pause"}
             >
-              {isPaused ? "▶️" : "⏸️"}
+              {isPaused ? <Play className="h-5 w-5" /> : <Pause className="h-5 w-5" />}
             </motion.button>
           </div>
 
@@ -927,9 +951,10 @@ export const Showcase = () => {
             className="absolute left-4 top-1/2 -translate-y-1/2 z-[90] p-3 rounded-full bg-zinc-800/80 border border-zinc-700 text-zinc-300 hover:text-white hover:bg-zinc-700/80 transition-colors cursor-pointer"
             whileHover={{ scale: 1.1 }}
             whileTap={{ scale: 0.9 }}
-            title="Previous (←)"
+            aria-label="Previous slide"
+            title="Previous"
           >
-            ←
+            <ChevronLeft className="h-5 w-5" />
           </motion.button>
 
           <motion.button
@@ -937,9 +962,10 @@ export const Showcase = () => {
             className="absolute right-4 top-1/2 -translate-y-1/2 z-[90] p-3 rounded-full bg-zinc-800/80 border border-zinc-700 text-zinc-300 hover:text-white hover:bg-zinc-700/80 transition-colors cursor-pointer"
             whileHover={{ scale: 1.1 }}
             whileTap={{ scale: 0.9 }}
-            title="Next (→)"
+            aria-label="Next slide"
+            title="Next"
           >
-            →
+            <ChevronRight className="h-5 w-5" />
           </motion.button>
 
           {/* Showcase cards */}
@@ -985,6 +1011,10 @@ export const Showcase = () => {
                 key={index}
                 className="absolute inset-0 flex items-center justify-center"
                 style={{ zIndex }}
+                role="group"
+                aria-roledescription="slide"
+                aria-label={`${index + 1} of ${showcaseItems.length}: ${item.title}`}
+                aria-hidden={!isActive}
                 animate={{
                   scale,
                   y,
@@ -1010,11 +1040,12 @@ export const Showcase = () => {
                       transform: `perspective(1000px) rotateY(${rotateY}deg)`,
                     }}
                   >
-                    <div className="h-80 rounded-2xl bg-zinc-800/70 border border-zinc-700 overflow-hidden mb-4">
+                    <div className="h-52 sm:h-64 md:h-80 rounded-2xl bg-zinc-800/70 border border-zinc-700 overflow-hidden mb-4">
                       {/* Showcase image with fallback */}
                       <img
                         src={item.image}
                         alt={item.alt}
+                        loading="lazy"
                         className="h-full w-full object-cover"
                         onError={(e) => {
                           // Fallback to placeholder if image fails to load
@@ -1025,7 +1056,6 @@ export const Showcase = () => {
                             parent.innerHTML = `
                               <div class="h-full w-full flex items-center justify-center text-zinc-400">
                                 <div class="text-center">
-                                  <div class="text-6xl mb-4">${item.icon}</div>
                                   <p class="text-lg">Image not found</p>
                                   <p class="text-sm text-zinc-500 mt-2">${item.alt}</p>
                                 </div>
@@ -1048,9 +1078,12 @@ export const Showcase = () => {
 
         {/* Enhanced navigation dots with progress */}
         <div className="flex justify-center gap-3 mt-8">
-          {showcaseItems.map((_, index) => (
+          {showcaseItems.map((item, index) => (
             <motion.button
               key={index}
+              type="button"
+              aria-label={`Show slide ${index + 1}: ${item.title}`}
+              aria-current={index === activeIndex ? "true" : undefined}
               className={`w-3 h-3 rounded-full transition-colors ${
                 index === activeIndex ? 'bg-teal-400' : 'bg-zinc-600'
               }`}
@@ -1061,10 +1094,10 @@ export const Showcase = () => {
           ))}
         </div>
 
-        {/* Keyboard shortcuts hint */}
-        <div className="text-center mt-4 text-zinc-500 text-sm">
-          <p>Use ← → arrow keys to navigate, spacebar to pause/resume</p>
-        </div>
+        {/* Keyboard hint: only useful with a keyboard, so hidden on small screens */}
+        <p className="hidden md:block text-center mt-4 text-zinc-500 text-sm">
+          Pauses while you hover. Click the slideshow, then use the arrow keys to switch slides.
+        </p>
       </div>
     </section>
   );
@@ -1149,7 +1182,7 @@ export const Testimonials = () => (
           className="group rounded-3xl border-2 border-teal-500/40 bg-zinc-800/80 p-5 flex gap-5 items-center hover:border-teal-400 hover:bg-zinc-800/90 transition shadow-xl shadow-teal-900/30"
         >
           <img
-            src="/images/showcase/linkedin-testimonial.png"
+            src="/images/showcase/linkedin-testimonial.webp"
             alt="ThinkSys Employee Spotlight post recognising Vijay Shukla"
             loading="lazy"
             className="w-28 sm:w-36 shrink-0 rounded-xl border border-zinc-700"
@@ -1174,7 +1207,7 @@ export const Testimonials = () => (
 const certificates = [
   {
     title: "IBM Cybersecurity Analyst Professional Certificate",
-    image: "/images/certificates/vijayshukla-2XU8WBTMXPHD.jpeg",
+    image: "/images/certificates/ibm-cybersecurity-analyst.webp",
     description: "Earned in 2023. Covers threat intelligence, network security, SIEM, and incident response.",
     link: "https://www.coursera.org/account/accomplishments/professional-cert/2XU8WBTMXPHD"
   },
@@ -1255,25 +1288,25 @@ const engagementModels = [
     title: "Hourly Engagement",
     subtitle: "(on-demand work)",
     description: "Quick fixes, troubleshooting, and one-off tasks",
-    icon: "⚡",
+    icon: <Zap className="h-6 w-6" />,
   },
   {
     title: "Retainer Packages",
     subtitle: "(part-time weekly/monthly support)",
     description: "Ongoing support and maintenance",
-    icon: "📅",
+    icon: <CalendarClock className="h-6 w-6" />,
   },
   {
     title: "Dedicated Engagement",
     subtitle: "(full-time contract)",
     description: "Complete DevOps ownership and management",
-    icon: "🎯",
+    icon: <Target className="h-6 w-6" />,
   },
   {
     title: "Project-Based Work",
     subtitle: "(fixed scope)",
     description: "Specific project deliverables and timelines",
-    icon: "🚀",
+    icon: <Rocket className="h-6 w-6" />,
   },
 ];
 
@@ -1326,7 +1359,7 @@ export const Services = ({ level = 2, compact = false }: { level?: 1 | 2; compac
           >
             <div className="absolute top-0 -inset-full h-full w-1/2 z-5 block transform -skew-x-12 bg-gradient-to-r from-transparent to-white opacity-40 group-hover:animate-shine" />
             <div className="relative z-10 text-center">
-              <div className="text-3xl mb-3">{service.icon}</div>
+              <div className="inline-flex items-center justify-center h-12 w-12 rounded-2xl bg-teal-500/10 text-teal-400 mb-3">{service.icon}</div>
               <h4 className="text-lg font-semibold text-white mb-1">{service.title}</h4>
               <p className="text-sm text-teal-400 mb-3">{service.subtitle}</p>
               <p className="text-zinc-300 text-sm">{service.description}</p>
