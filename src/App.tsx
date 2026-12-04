@@ -1,44 +1,5 @@
 import React, { useState, useEffect, useId, useRef } from "react";
 
-function useTypewriter(words: string[], typeSpeed = 80, eraseSpeed = 40, delay = 1200) {
-  const [wordIndex, setWordIndex] = useState(0);
-  const [displayed, setDisplayed] = useState(words[0]);
-  const [isErasing, setIsErasing] = useState(false);
-
-  useEffect(() => {
-    let timeout: ReturnType<typeof setTimeout>;
-    const currentWord = words[wordIndex];
-
-    if (!isErasing && displayed.length < currentWord.length) {
-      timeout = setTimeout(() => {
-        setDisplayed(currentWord.slice(0, displayed.length + 1));
-      }, typeSpeed);
-    } else if (!isErasing && displayed.length === currentWord.length) {
-      timeout = setTimeout(() => {
-        setIsErasing(true);
-      }, delay);
-    } else if (isErasing && displayed.length > 0) {
-      timeout = setTimeout(() => {
-        setDisplayed(currentWord.slice(0, displayed.length - 1));
-      }, eraseSpeed);
-    } else if (isErasing && displayed.length === 0) {
-      timeout = setTimeout(() => {
-        setIsErasing(false);
-        setWordIndex((i) => (i + 1) % words.length);
-      }, typeSpeed);
-    }
-    return () => clearTimeout(timeout);
-  }, [displayed, isErasing, wordIndex, words, typeSpeed, eraseSpeed, delay]);
-
-  return displayed;
-}
-
-function TypewriterWords() {
-  const word = useTypewriter(["Architecting", "Automating", "Securing"], 140, 80, 1800);
-  return (
-    <span className="text-teal-400" style={{ minWidth: "10ch", display: "inline-block" }}>{word}<span aria-hidden="true" className="inline-block w-[0.55ch] h-[0.12em] ml-0.5 bg-teal-400 animate-pulse" /></span>
-  );
-}
 import { motion, AnimatePresence } from "framer-motion";
 import {
   ArrowRight,
@@ -114,25 +75,19 @@ if (
 
 // ---------- UI primitives ----------
 export const SectionHeader = ({
-  kicker,
   title,
   subtitle,
   level = 2,
 }: {
-  kicker?: string;
+  kicker?: string; // accepted for older call sites; no longer rendered
   title: string;
   subtitle?: string;
   level?: 1 | 2;
 }) => {
   const Heading = level === 1 ? "h1" : "h2";
   return (
-  <div className="max-w-3xl mx-auto text-center mb-10">
-    {kicker && (
-      <p className="text-sm uppercase tracking-widest text-teal-400/80 mb-2">
-        {kicker}
-      </p>
-    )}
-    <Heading className="text-3xl md:text-5xl font-semibold text-white mb-3">
+  <div className="max-w-3xl mb-10">
+    <Heading className="text-3xl md:text-4xl font-semibold tracking-tight text-white mb-3">
       {title}
     </Heading>
     {subtitle && <p className="text-zinc-400 text-base md:text-lg">{subtitle}</p>}
@@ -271,15 +226,9 @@ export const Hero = () => (
           </a>
         </div>
         <p className="mt-8 text-sm text-zinc-400">
-          <TypewriterWords />{" "}across cloud, on-premise, and hybrid environments, so teams move faster and safer.
+          <span className="sr-only">Core skills: </span>
+          {CORE_SKILLS.join(" · ")}
         </p>
-        <ul aria-label="Core skills" className="mt-4 flex flex-wrap gap-2">
-          {CORE_SKILLS.map((s) => (
-            <li key={s} className="px-3 py-1 rounded-full border border-zinc-700 bg-zinc-900/60 text-zinc-300 text-xs">
-              {s}
-            </li>
-          ))}
-        </ul>
       </div>
       <div className="hidden lg:block">
         <img
@@ -287,7 +236,7 @@ export const Hero = () => (
           alt="Portrait of Vijay Shukla"
           width={480}
           height={480}
-          className="h-80 w-80 xl:h-96 xl:w-96 rounded-3xl object-cover border border-zinc-800 ring-1 ring-teal-500/30 shadow-2xl shadow-teal-900/20"
+          className="h-80 w-80 xl:h-96 xl:w-96 rounded-2xl object-cover border border-zinc-800 ring-1 ring-teal-500/30 shadow-2xl shadow-teal-900/20"
         />
       </div>
     </div>
@@ -313,7 +262,7 @@ export const Stats = () => (
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, margin: "-40px" }}
             transition={{ duration: 0.5, delay: i * 0.08 }}
-            className="rounded-3xl border-2 border-teal-500/40 bg-zinc-800/80 p-5 md:p-6 shadow-xl shadow-teal-900/30"
+            className="rounded-2xl border border-zinc-800 bg-zinc-900/70 p-5 md:p-6"
           >
             <p className="text-3xl md:text-4xl font-bold text-teal-400">{s.value}</p>
             <p className="mt-2 text-sm text-zinc-400">{s.label}</p>
@@ -333,7 +282,7 @@ export const About = ({ level = 2, title = "Vijay Shukla" }: { level?: 1 | 2; ti
           kicker="About"
           title={title}
           level={level}
-          subtitle="DevOps & cloud security engineer — focused on automation, reliability, cost efficiency, and secure delivery."
+         
         />
         <p className="text-zinc-300 leading-relaxed">
           Since February 2026 I’ve been Technical Lead — DevSecOps &amp; AI Operations at <span className="text-zinc-100 font-medium">{CONFIG.company}</span>, a DevOps, cloud, and security services company. In that role I’ve taken a B2B commerce platform to production on AWS, built a self-hosted AI assistant that works in Hindi and English, rolled out one HR system across <span className="font-medium text-zinc-100">five companies</span>, and moved the company’s own tooling onto a monitored, self-hosted stack. I also mentor interns and maintain an open-source developer tool, Session Pulse.
@@ -343,7 +292,7 @@ export const About = ({ level = 2, title = "Vijay Shukla" }: { level?: 1 | 2; ti
         </p>
       </div>
       <div>
-        <div className="rounded-3xl overflow-hidden border border-zinc-800 bg-zinc-900/60">
+        <div className="rounded-2xl overflow-hidden border border-zinc-800 bg-zinc-900/60">
           <img
             src={CONFIG.workshopImg}
             alt="Workshop Kubernetes"
@@ -502,7 +451,7 @@ export const Projects = ({
         kicker="Case Studies"
         title={title}
         level={level}
-        subtitle="Impact-driven projects across cloud, AI, automation, and security — each told as Challenge → Solution → Impact."
+        subtitle="Work I’ve done across cloud infrastructure, CI/CD, security and self-hosted AI."
       />
       <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
         {(featured ? projects.slice(0, featured) : projects).map((p) => {
@@ -515,7 +464,7 @@ export const Projects = ({
             href={href}
             {...(p.link ? { target: "_blank", rel: "noopener noreferrer" } : {})}
             whileHover={{ y: -4 }}
-            className="group scroll-mt-24 flex flex-col rounded-3xl border-2 border-teal-500/40 bg-zinc-800/80 p-6 hover:border-teal-400 hover:bg-zinc-800/90 transition shadow-xl shadow-teal-900/30"
+            className="group scroll-mt-24 flex flex-col rounded-2xl border border-zinc-800 bg-zinc-900/70 p-6 hover:border-teal-400 hover:bg-zinc-900 transition"
           >
             {/* Media per-project; cards without an image get a tag mosaic */}
             <div className="h-36 w-full rounded-2xl border border-zinc-800 mb-4 overflow-hidden bg-gradient-to-br from-teal-900/40 via-zinc-800 to-zinc-900">
@@ -555,7 +504,7 @@ export const Projects = ({
               )}
             </div>
 
-            <p className="text-xs uppercase tracking-widest text-teal-400/80 mb-1">{p.category}</p>
+            <p className="text-sm text-teal-400/90 mb-1">{p.category}</p>
             <h3 className="text-lg font-semibold text-white group-hover:text-teal-300">
               {p.title}
             </h3>
@@ -616,8 +565,8 @@ export const Skills = () => (
     <div className="max-w-7xl mx-auto px-4 md:px-6 lg:px-8">
       <SectionHeader
         kicker="Capabilities"
-        title="Skills as Systems"
-        subtitle="Strength Score across Cloud, CI/CD, Observability, Security, and AI & Platforms."
+        title="Skills"
+        subtitle="Tools I use in production, grouped by what they’re for."
       />
       <div className="grid md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-6">
         {[
@@ -627,9 +576,8 @@ export const Skills = () => (
           { name: "Security & DevSecOps", items: ["Vault", "KMS & IAM Policies", "Cloudflare Access", "SonarQube", "DefectDojo", "Security Audits"] },
           { name: "AI & Platforms", items: ["vLLM & Self-hosted LLMs", "RAG", "MCP", "ERPNext / Frappe HR", "Metabase", "Twilio WhatsApp"] },
         ].map((col) => (
-          <div key={col.name} className="group relative rounded-3xl bg-zinc-800/80 border-2 border-teal-500/40 p-6 transition-all duration-300 hover:scale-105 hover:shadow-[0_0_24px_rgba(20,184,166,0.18)] overflow-hidden shadow-xl shadow-teal-900/30">
+          <div key={col.name} className="group relative rounded-2xl bg-zinc-900/70 border border-zinc-800 p-6 overflow-hidden">
             {/* Shine effect */}
-            <div className="absolute top-0 -inset-full h-full w-1/2 z-5 block transform -skew-x-12 bg-gradient-to-r from-transparent to-white opacity-40 group-hover:animate-shine" />
 
             <div className="relative z-10">
               <h4 className="text-white font-medium mb-3">{col.name}</h4>
@@ -683,7 +631,7 @@ const experience = [
     period: "2023",
     current: false,
     points: [
-      "Threat intelligence, network security, SIEM, and incident response fundamentals that underpin a security-first approach to infrastructure.",
+      "Coursework in threat intelligence, network security, SIEM and incident response.",
     ],
     tags: ["Security", "SIEM", "Incident Response"],
   },
@@ -695,7 +643,7 @@ export const Experience = () => (
       <SectionHeader
         kicker="Career"
         title="Experience"
-        subtitle="From hands-on DevOps delivery to leading DevSecOps and AI operations — a security-first track record."
+        subtitle="Where I’ve worked and what I did there."
       />
       <div className="relative border-l border-zinc-800 ml-3 md:ml-4">
         {experience.map((job, i) => (
@@ -716,7 +664,7 @@ export const Experience = () => (
                   : "bg-zinc-700 border-zinc-600")
               }
             />
-            <div className="rounded-3xl border-2 border-teal-500/40 bg-zinc-800/80 p-6 shadow-xl shadow-teal-900/30">
+            <div className="rounded-2xl border border-zinc-800 bg-zinc-900/70 p-6">
               <div className="flex flex-wrap items-baseline justify-between gap-2">
                 <h3 className="text-lg font-semibold text-white">{job.role}</h3>
                 <span className="text-xs uppercase tracking-widest text-teal-400/90">
@@ -732,11 +680,6 @@ export const Experience = () => (
                   </li>
                 ))}
               </ul>
-              <div className="mt-4 flex flex-wrap gap-2">
-                {job.tags.map((t) => (
-                  <Badge key={t}>{t}</Badge>
-                ))}
-              </div>
             </div>
           </motion.div>
         ))}
@@ -757,7 +700,7 @@ export const Experience = () => (
 //   ];
 
 //   const GaugeCard = ({ name, value }: { name: string; value: number }) => (
-//     <div className="group relative rounded-3xl bg-zinc-900/60 border border-zinc-800 p-5 transition-all duration-300 hover:scale-105 hover:shadow-[0_0_20px_rgba(0,255,255,0.5)] overflow-hidden">
+//     <div className="group relative rounded-2xl bg-zinc-900/60 border border-zinc-800 p-5 overflow-hidden">
 //       {/* Shine effect */}
 //       <div className="absolute top-0 -inset-full h-full w-1/2 z-5 block transform -skew-x-12 bg-gradient-to-r from-transparent to-white opacity-40 group-hover:animate-shine" />
 
@@ -797,7 +740,7 @@ export const Experience = () => (
 //         </div>
 //         <div className="mt-10 grid md:grid-cols-3 gap-6">
 //           {kpis.map((kpi, i) => (
-//             <div key={i} className="rounded-3xl bg-zinc-900/60 border border-zinc-800 p-5">
+//             <div key={i} className="rounded-2xl bg-zinc-900/60 border border-zinc-800 p-5">
 //               <div className="flex items-baseline gap-2"><p className="text-3xl font-bold text-white">{kpi.value}</p><span className="text-zinc-400">{kpi.suffix}</span></div>
 //               <p className="text-sm text-zinc-400 mb-2">{kpi.title}</p>
 //               <div className="h-24">
@@ -826,19 +769,19 @@ export const Showcase = () => {
 
   const showcaseItems = [
     {
-      title: "Grafana Dashboard Excellence",
+      title: "Grafana monitoring dashboard",
       description: "Centralized monitoring with SLO-based alerting that reduced downtime by 40%",
       image: "/images/showcase/grafana-dashboard.webp",
       alt: "Grafana dashboard showing system metrics and alerts"
     },
     {
-      title: "ArgoCD GitOps Pipeline",
+      title: "ArgoCD GitOps sync",
       description: "Automated deployment pipeline with drift detection and rollback capabilities",
       image: "/images/showcase/argocd-sync.webp", 
       alt: "ArgoCD interface showing successful sync status"
     },
     {
-      title: "Gitlab DevSecOps Automation",
+      title: "GitLab CI pipeline",
       description: "End-to-end CI/CD pipeline that reduced release time from hours to minutes",
       image: "/images/showcase/gitlab-pipeline.webp",
       alt: "Gitlab DevSecOps Pipeline workflow run with successful deployment"
@@ -880,12 +823,12 @@ export const Showcase = () => {
       <div className="max-w-7xl mx-auto px-4 md:px-6 lg:px-8">
         <SectionHeader 
           kicker="Proof" 
-          title="Showcase" 
-          subtitle="Visual demonstrations of my work and achievements." 
-        />
+          title="Screenshots"
+          subtitle="Pipelines and dashboards from my work."
+          />
         
         <div
-          className="relative h-[520px] md:h-[640px] flex items-center justify-center group rounded-3xl outline-none focus-visible:ring-2 focus-visible:ring-teal-400/70"
+          className="relative h-[520px] md:h-[640px] flex items-center justify-center group rounded-2xl outline-none focus-visible:ring-2 focus-visible:ring-teal-400/70"
           role="region"
           aria-roledescription="carousel"
           aria-label="Showcase screenshots"
@@ -912,7 +855,7 @@ export const Showcase = () => {
           <div className="absolute top-4 right-4 z-[100]">
             <motion.button
               onClick={() => setIsPaused((prev) => !prev)}
-              className="p-2 rounded-full bg-zinc-800/80 border border-zinc-700 text-zinc-300 hover:text-white hover:bg-zinc-700/80 transition-colors cursor-pointer"
+              className="p-2 rounded-full bg-zinc-900/70 border border-zinc-700 text-zinc-300 hover:text-white hover:bg-zinc-700/80 transition-colors cursor-pointer"
               whileHover={{ scale: 1.1 }}
               whileTap={{ scale: 0.9 }}
               aria-label={isPaused ? "Play slideshow" : "Pause slideshow"}
@@ -926,7 +869,7 @@ export const Showcase = () => {
           {/* Navigation arrows */}
           <motion.button
             onClick={goToPrev}
-            className="absolute left-4 top-1/2 -translate-y-1/2 z-[90] p-3 rounded-full bg-zinc-800/80 border border-zinc-700 text-zinc-300 hover:text-white hover:bg-zinc-700/80 transition-colors cursor-pointer"
+            className="absolute left-4 top-1/2 -translate-y-1/2 z-[90] p-3 rounded-full bg-zinc-900/70 border border-zinc-700 text-zinc-300 hover:text-white hover:bg-zinc-700/80 transition-colors cursor-pointer"
             whileHover={{ scale: 1.1 }}
             whileTap={{ scale: 0.9 }}
             aria-label="Previous slide"
@@ -937,7 +880,7 @@ export const Showcase = () => {
 
           <motion.button
             onClick={goToNext}
-            className="absolute right-4 top-1/2 -translate-y-1/2 z-[90] p-3 rounded-full bg-zinc-800/80 border border-zinc-700 text-zinc-300 hover:text-white hover:bg-zinc-700/80 transition-colors cursor-pointer"
+            className="absolute right-4 top-1/2 -translate-y-1/2 z-[90] p-3 rounded-full bg-zinc-900/70 border border-zinc-700 text-zinc-300 hover:text-white hover:bg-zinc-700/80 transition-colors cursor-pointer"
             whileHover={{ scale: 1.1 }}
             whileTap={{ scale: 0.9 }}
             aria-label="Next slide"
@@ -1013,7 +956,7 @@ export const Showcase = () => {
                   transition={{ type: "spring", stiffness: 300, damping: 30 }}
                 >
                   <div 
-                    className="rounded-3xl bg-zinc-800/80 border-2 border-teal-500/40 backdrop-blur-sm p-6 shadow-xl shadow-teal-900/30"
+                    className="rounded-2xl bg-zinc-900/70 border border-zinc-800 backdrop-blur-sm p-6"
                     style={{
                       transform: `perspective(1000px) rotateY(${rotateY}deg)`,
                     }}
@@ -1092,7 +1035,7 @@ export const Showcase = () => {
 //           { title: "Centralized Monitoring That Actually Helps Ops", blurb: "SLOs, alert fatigue fixes, and dashboards that matter." },
 //           { title: "Vault Across Clusters: A Practical Guide", blurb: "JWT auth, engines, and guardrails for teams." },
 //         ].map((p, i) => (
-//           <a key={i} href="#" className="group rounded-3xl border border-zinc-800 bg-zinc-900/60 p-6 hover:border-zinc-700 hover:bg-zinc-900/80 transition">
+//           <a key={i} href="#" className="group rounded-2xl border border-zinc-800 bg-zinc-900/60 p-6 hover:border-zinc-700 hover:bg-zinc-900/80 transition">
 //             <div className="h-32 rounded-2xl bg-gradient-to-br from-zinc-800 to-zinc-900 border border-zinc-800 mb-4" />
 //             <h3 className="text-white font-semibold group-hover:text-teal-300">{p.title}</h3>
 //             <p className="mt-2 text-zinc-400 text-sm">{p.blurb}</p>
@@ -1117,7 +1060,7 @@ export const Showcase = () => {
 //           { quote: "Thanks to his monitoring stack, we never miss downtime alerts.", author: "CTO" },
 //           { quote: "Rock-solid, security-first approach to infrastructure.", author: "Head of Platform" },
 //         ].map((t, i) => (
-//           <div key={i} className="rounded-3xl border border-zinc-800 bg-zinc-900/60 p-6">
+//           <div key={i} className="rounded-2xl border border-zinc-800 bg-zinc-900/60 p-6">
 //             <p className="text-zinc-200">“{t.quote}”</p>
 //             <p className="mt-4 text-zinc-400 text-sm">— {t.author}</p>
 //           </div>
@@ -1144,7 +1087,7 @@ export const Testimonials = () => (
         {testimonials.map((t, i) => (
           <figure
             key={i}
-            className="rounded-3xl border-2 border-teal-500/40 bg-zinc-800/80 p-6 flex flex-col justify-center hover:border-teal-400 hover:bg-zinc-800/90 transition shadow-xl shadow-teal-900/30"
+            className="rounded-2xl border border-zinc-800 bg-zinc-900/70 p-6 flex flex-col justify-center hover:border-teal-400 hover:bg-zinc-900 transition"
           >
             <span aria-hidden className="text-5xl leading-none text-teal-400/60 font-serif">“</span>
             <blockquote className="text-zinc-100 text-lg leading-relaxed -mt-2">{t.quote}</blockquote>
@@ -1157,7 +1100,7 @@ export const Testimonials = () => (
           href="https://www.linkedin.com/posts/thinksys-inc_employeerecognition-devops-automation-activity-7374064774873014272-9KfY?utm_source=share&utm_medium=member_desktop&rcm=ACoAADgsKlgBaJpuJGJra0UVSFys5jcP7EwPiYM"
           target="_blank"
           rel="noopener noreferrer"
-          className="group rounded-3xl border-2 border-teal-500/40 bg-zinc-800/80 p-5 flex gap-5 items-center hover:border-teal-400 hover:bg-zinc-800/90 transition shadow-xl shadow-teal-900/30"
+          className="group rounded-2xl border border-zinc-800 bg-zinc-900/70 p-5 flex gap-5 items-center hover:border-teal-400 hover:bg-zinc-900 transition"
         >
           <img
             src="/images/showcase/linkedin-testimonial.webp"
@@ -1203,7 +1146,7 @@ export const AwardsCerts = () => (
     <div className="max-w-7xl mx-auto px-4 md:px-6 lg:px-8">
       <SectionHeader kicker="Recognition" title="Awards & Certifications" />
       <div className="grid md:grid-cols-2 gap-6 mb-10">
-  <div className="rounded-3xl border-2 border-teal-500/40 bg-zinc-800/80 p-6 shadow-xl shadow-teal-900/30">
+  <div className="rounded-2xl border border-zinc-800 bg-zinc-900/70 p-6">
           <h4 className="text-white font-medium mb-2">Awards</h4>
           <ul className="text-zinc-300 text-sm list-disc ml-5 space-y-1">
             <li>Customer Delight Award for successful PoCs and client satisfaction.</li>
@@ -1218,7 +1161,7 @@ export const AwardsCerts = () => (
             href={cert.link}
             target="_blank"
             rel="noopener noreferrer"
-            className="group block rounded-3xl border-2 border-teal-500/40 bg-zinc-800/80 p-4 hover:border-teal-400 hover:shadow-xl hover:bg-zinc-800/90 transition shadow-xl shadow-teal-900/30"
+            className="group block rounded-2xl border border-zinc-800 bg-zinc-900/70 p-4 hover:border-teal-400 hover:shadow-xl hover:bg-zinc-900 transition"
           >
             <div className="h-40 w-full rounded-xl overflow-hidden bg-zinc-800 flex items-center justify-center mb-4">
               <img
@@ -1331,7 +1274,7 @@ export const Services = ({ level = 2, compact = false, title = "Services" }: { l
         kicker="What I Offer"
         title={title}
         level={level}
-        subtitle="DevOps, cloud, and security expertise — delivered through the engagement model that fits your team."
+        subtitle="What I can help with, and the ways we can work together."
       />
 
       {/* Capabilities: short cards on the home page, full who/what/deliverables rows on /services/ */}
@@ -1362,9 +1305,8 @@ export const Services = ({ level = 2, compact = false, title = "Services" }: { l
         {serviceOfferings.map((s) => (
           <div
             key={s.title}
-            className="group relative rounded-3xl border-2 border-teal-500/40 bg-zinc-800/80 p-6 transition-all duration-300 hover:scale-105 hover:border-teal-400 hover:shadow-[0_0_24px_rgba(20,184,166,0.18)] overflow-hidden shadow-xl shadow-teal-900/30"
+            className="group relative rounded-2xl border border-zinc-800 bg-zinc-900/70 p-6 hover:border-teal-400 overflow-hidden"
           >
-            <div className="absolute top-0 -inset-full h-full w-1/2 z-5 block transform -skew-x-12 bg-gradient-to-r from-transparent to-white opacity-40 group-hover:animate-shine" />
             <div className="relative z-10">
               <div className="inline-flex items-center justify-center h-12 w-12 rounded-2xl bg-teal-500/10 text-teal-400 mb-4">
                 {s.icon}
@@ -1392,9 +1334,8 @@ export const Services = ({ level = 2, compact = false, title = "Services" }: { l
         {engagementModels.map((service, i) => (
           <div
             key={i}
-            className="group relative rounded-3xl border-2 border-teal-500/40 bg-zinc-800/80 p-6 transition-all duration-300 hover:scale-105 hover:border-teal-400 hover:bg-zinc-800/90 hover:shadow-[0_0_24px_rgba(20,184,166,0.18)] overflow-hidden shadow-xl shadow-teal-900/30"
+            className="group relative rounded-2xl border border-zinc-800 bg-zinc-900/70 p-6 hover:border-teal-400 hover:bg-zinc-900 overflow-hidden"
           >
-            <div className="absolute top-0 -inset-full h-full w-1/2 z-5 block transform -skew-x-12 bg-gradient-to-r from-transparent to-white opacity-40 group-hover:animate-shine" />
             <div className="relative z-10 text-center">
               <div className="inline-flex items-center justify-center h-12 w-12 rounded-2xl bg-teal-500/10 text-teal-400 mb-3">{service.icon}</div>
               <h3 className="text-lg font-semibold text-white mb-1">{service.title}</h3>
@@ -1476,7 +1417,7 @@ export const ContactForm = ({ source = "contact-page", rows = 5 }: { source?: st
 
   if (status === "success") {
     return (
-      <div className="rounded-3xl border-2 border-teal-500/40 bg-zinc-800/80 p-8 text-center shadow-xl shadow-teal-900/30">
+      <div className="rounded-2xl border border-zinc-800 bg-zinc-900/70 p-8 text-center">
         <CheckCircle2 className="h-10 w-10 text-teal-400 mx-auto mb-3" aria-hidden />
         <h3 className="text-white font-semibold text-lg">Thanks — message sent!</h3>
         <p className="text-zinc-400 text-sm mt-2">I’ll get back to you shortly.</p>
@@ -1487,7 +1428,7 @@ export const ContactForm = ({ source = "contact-page", rows = 5 }: { source?: st
   return (
     <form
       onSubmit={handleSubmit}
-      className="rounded-3xl border-2 border-teal-500/40 bg-zinc-800/80 p-6 md:p-8 text-left shadow-xl shadow-teal-900/30 space-y-4"
+      className="rounded-2xl border border-zinc-800 bg-zinc-900/70 p-6 md:p-8 text-left space-y-4"
     >
       {/* Tells you which form on the site the enquiry came from. */}
       <input type="hidden" name="source" value={source} />
@@ -1538,7 +1479,7 @@ export const ContactForm = ({ source = "contact-page", rows = 5 }: { source?: st
 export const Contact = ({ level = 2 }: { level?: 1 | 2 }) => (
   <section id="contact" className="py-20 bg-zinc-950/95 border-t border-zinc-800">
     <div className="max-w-3xl mx-auto px-4 md:px-6 lg:px-8 text-center">
-      <SectionHeader level={level} kicker="Let’s Talk" title="Ready to scale your infrastructure with confidence?" subtitle="Tell me about your challenges. I’ll bring the automation, reliability, and speed." />
+      <SectionHeader level={level} title="Contact" subtitle="Send me a message about what you’re working on, or reach me by email or WhatsApp." />
       <div className="flex flex-wrap items-center justify-center gap-3 mb-8">
         <PillButton href={CONFIG.email}><Mail className="h-4 w-4" /> Email Me</PillButton>
         <a
@@ -1577,9 +1518,8 @@ export const CallToAction = () => (
   <section id="get-in-touch" data-contact-form className="py-16 md:py-20 bg-gradient-to-b from-zinc-950 to-zinc-900 border-t border-zinc-800">
     <div className="max-w-6xl mx-auto px-4 md:px-6 lg:px-8 grid lg:grid-cols-5 gap-10 items-start">
       <div className="lg:col-span-2 text-center lg:text-left lg:pt-4">
-        <p className="text-sm uppercase tracking-widest text-teal-400/80 mb-2">Get in touch</p>
-        <h2 className="text-2xl md:text-4xl font-semibold text-white mb-3">Have an infrastructure, AI, or security project in mind?</h2>
-        <p className="text-zinc-400 mb-6">Tell me what you’re building and I’ll reply with how I’d approach it.</p>
+        <h2 className="text-2xl md:text-3xl font-semibold tracking-tight text-white mb-3">Working on something similar?</h2>
+        <p className="text-zinc-400 mb-6">Send a short note about the problem you’re solving. Email and WhatsApp work too.</p>
         <div className="flex flex-wrap items-center justify-center lg:justify-start gap-3">
           <PillButton href={CONFIG.whatsapp} ghost>
             <FaWhatsapp className="h-4 w-4 text-green-500" /> WhatsApp
@@ -1667,7 +1607,7 @@ export const ContactPrompt = () => {
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: 24 }}
             transition={{ duration: 0.3 }}
-            className="fixed z-50 bottom-4 left-4 right-4 sm:left-auto sm:right-6 sm:bottom-6 sm:w-96 rounded-3xl border-2 border-teal-500/50 bg-zinc-900/95 backdrop-blur p-5 shadow-2xl shadow-teal-900/40"
+            className="fixed z-50 bottom-4 left-4 right-4 sm:left-auto sm:right-6 sm:bottom-6 sm:w-96 rounded-2xl border-2 border-teal-500/50 bg-zinc-900/95 backdrop-blur p-5 shadow-2xl shadow-teal-900/40"
           >
             <button
               type="button"
@@ -1677,8 +1617,8 @@ export const ContactPrompt = () => {
             >
               <X className="h-4 w-4" />
             </button>
-            <p className="text-white font-semibold pr-8">Have a project in mind?</p>
-            <p className="text-zinc-400 text-sm mt-1 pr-6">Tell me what you’re building. Cloud, DevSecOps, CI/CD, or self-hosted AI.</p>
+            <p className="text-white font-semibold pr-8">Want to talk about a project?</p>
+            <p className="text-zinc-400 text-sm mt-1 pr-6">Send a message here, or reach me on WhatsApp.</p>
             <div className="mt-4 flex flex-wrap gap-2">
               <button
                 type="button"
@@ -1704,7 +1644,7 @@ export const ContactPrompt = () => {
             // Click on the backdrop (outside the panel) closes the dialog.
             if (e.target === e.currentTarget) dialogRef.current?.close();
           }}
-          className="w-[calc(100%-2rem)] max-w-xl max-h-[calc(100dvh-2rem)] overflow-y-auto rounded-3xl border-0 bg-transparent p-0 text-zinc-200 backdrop:bg-black/70 backdrop:backdrop-blur-sm"
+          className="w-[calc(100%-2rem)] max-w-xl max-h-[calc(100dvh-2rem)] overflow-y-auto rounded-2xl border-0 bg-transparent p-0 text-zinc-200 backdrop:bg-black/70 backdrop:backdrop-blur-sm"
         >
           <div className="relative">
             <div className="flex items-start justify-between gap-4 px-1 pb-3">
