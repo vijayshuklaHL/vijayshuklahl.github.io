@@ -99,7 +99,7 @@ export const routes: Route[] = [
     name: "About",
     title: "About Vijay Shukla — DevOps & Cloud Security Engineer",
     description:
-      "Experience, skills and certifications of Vijay Shukla: DevOps at ThinkSys (EKS, GitOps, iOS CI/CD), now leading cloud, security and AI delivery as a CEO.",
+      "Experience, skills and certifications of Vijay Shukla: DevOps at ThinkSys (EKS, GitOps, iOS CI/CD), now Technical Lead for DevSecOps & AI Operations.",
     body: () => (
       <>
         <About level={1} title="About Vijay Shukla" />

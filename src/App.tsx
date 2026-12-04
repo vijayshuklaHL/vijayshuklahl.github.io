@@ -77,7 +77,7 @@ export const CONFIG = {
   profileImg: "/images/profile.webp",
   workshopImg: "/images/workshop.webp",
   company: "iDefender IT Services Pvt Ltd",
-  role: "DevOps & Cloud Security Engineer", // personal headline; the CEO title lives in Experience
+  role: "DevOps & Cloud Security Engineer", // personal headline; the current job title lives in Experience
   // Formspree form ID; if emptied, the form falls back to opening the visitor's email client.
   formspreeId: "xqpevrlj",
 };
@@ -336,7 +336,7 @@ export const About = ({ level = 2, title = "Vijay Shukla" }: { level?: 1 | 2; ti
           subtitle="DevOps & cloud security engineer — focused on automation, reliability, cost efficiency, and secure delivery."
         />
         <p className="text-zinc-300 leading-relaxed">
-          Since February 2026 I’ve been CEO &amp; DevOps Engineer at <span className="text-zinc-100 font-medium">{CONFIG.company}</span>, a DevOps, cloud, and security services company. In that role I’ve taken a B2B commerce platform to production on AWS, built a self-hosted AI assistant that works in Hindi and English, rolled out one HR system across <span className="font-medium text-zinc-100">five companies</span>, and moved the company’s own tooling onto a monitored, self-hosted stack. I also mentor interns and maintain an open-source developer tool, Session Pulse.
+          Since February 2026 I’ve been Technical Lead — DevSecOps &amp; AI Operations at <span className="text-zinc-100 font-medium">{CONFIG.company}</span>, a DevOps, cloud, and security services company. In that role I’ve taken a B2B commerce platform to production on AWS, built a self-hosted AI assistant that works in Hindi and English, rolled out one HR system across <span className="font-medium text-zinc-100">five companies</span>, and moved the company’s own tooling onto a monitored, self-hosted stack. I also mentor interns and maintain an open-source developer tool, Session Pulse.
         </p>
         <p className="text-zinc-400 mt-3 text-sm">
           Before that, at ThinkSys Software (Aug 2023 – Feb 2026), I provisioned Amazon EKS with secure networking and GitOps, automated <span className="text-zinc-200">50+ iOS app</span> releases with Fastlane + GitHub Actions, built centralized observability with Prometheus/Grafana/Loki, and trained 10+ engineers on Kubernetes. Awards: “Hero of the Cluster” (×3), Customer Delight.
@@ -652,7 +652,7 @@ export const Skills = () => (
 // ---------- Experience Timeline ----------
 const experience = [
   {
-    role: "CEO & DevOps Engineer",
+    role: "Technical Lead — DevSecOps & AI Operations",
     org: "iDefender IT Services Pvt Ltd",
     period: "Feb 2026 – Present",
     current: true,
@@ -695,7 +695,7 @@ export const Experience = () => (
       <SectionHeader
         kicker="Career"
         title="Experience"
-        subtitle="From hands-on DevOps delivery to leading a services company — a security-first track record."
+        subtitle="From hands-on DevOps delivery to leading DevSecOps and AI operations — a security-first track record."
       />
       <div className="relative border-l border-zinc-800 ml-3 md:ml-4">
         {experience.map((job, i) => (
