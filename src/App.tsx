@@ -237,149 +237,89 @@ export const NavBar = ({ current }: { current: string }) => {
   );
 };
 
-// ---------- HERO: centered avatar + orbiting tiles ----------
-export const Hero = () => (
-  <section id="home" className="relative py-20 md:py-28 lg:py-32 bg-gradient-to-b from-zinc-950 via-zinc-900 to-zinc-950">
-    <div className="max-w-7xl mx-auto px-4 md:px-6 lg:px-8 flex flex-col lg:flex-row items-center justify-between gap-12">
-      {/* Left copy */}
-      <div className="max-w-2xl">
-        <p className="text-sm md:text-base text-teal-400 font-medium mb-4">
-          {CONFIG.role}
-        </p>
-        <div className="flex flex-wrap gap-2 mb-6">
-          <span className="px-3 py-1 rounded-full bg-teal-500/10 text-teal-400 text-xs">DevOps</span>
-          <span className="px-3 py-1 rounded-full bg-teal-500/10 text-teal-400 text-xs">DevSecOps</span>
-          <span className="px-3 py-1 rounded-full bg-teal-500/10 text-teal-400 text-xs">CI/CD</span>
-          <span className="px-3 py-1 rounded-full bg-teal-500/10 text-teal-400 text-xs">Cloud</span>
-          <span className="px-3 py-1 rounded-full bg-teal-500/10 text-teal-400 text-xs">On-Premise</span>
-          <span className="px-3 py-1 rounded-full bg-teal-500/10 text-teal-400 text-xs">SysAdmin</span>
-          <span className="px-3 py-1 rounded-full bg-teal-500/10 text-teal-400 text-xs">SRE</span>
-          <span className="px-3 py-1 rounded-full bg-teal-500/10 text-teal-400 text-xs">Security</span>
-          <span className="px-3 py-1 rounded-full bg-teal-500/10 text-teal-400 text-xs">Observability</span>
-          <span className="px-3 py-1 rounded-full bg-teal-500/10 text-teal-400 text-xs">Self-hosted AI</span>
-        </div>
-        <h1 className="text-4xl md:text-4xl font-bold tracking-tight text-white mb-6">
-          <TypewriterWords />{" "}across cloud, on-premise, and hybrid environments — so teams move faster and safer.
-        </h1>
-        <p className="text-zinc-400 text-lg mb-8">
-          I design and run secure, automated platforms across cloud, on-premise, and
-          hybrid environments.
-          My work spans AWS, Kubernetes, CI/CD, observability, self-hosted AI, and ERP
-          systems—and I stay hands-on, from the first pipeline to launch-day support.
-        </p>
-        <div className="flex flex-wrap gap-4">
-          <a href="/projects/" className="px-6 py-3 rounded-2xl bg-teal-500/90 hover:bg-teal-400 text-zinc-900 font-medium inline-flex items-center gap-2">
-            View My Projects <ArrowRight className="h-4 w-4" />
-          </a>
-          <a href="/contact/" className="px-6 py-3 rounded-2xl border border-zinc-700 text-zinc-200 hover:bg-zinc-800 inline-flex items-center gap-2">
-            Let’s Work Together →
-          </a>
-        </div>
-      </div>
+// ---------- HERO: name and role first (who, what, why trust), portrait beside ----------
+const CORE_SKILLS = ["AWS & Kubernetes", "CI/CD", "Observability", "DevSecOps", "Self-hosted AI"];
 
-      {/* Right visual */}
-      <div className="relative flex items-center justify-center w-full lg:w-1/2">
-        <div className="relative mx-auto w-full max-w-md aspect-square rounded-3xl bg-zinc-900/70 border border-zinc-800 shadow-2xl p-6 overflow-hidden">
-          {/* Central avatar */}
+export const Hero = () => (
+  <section id="home" className="relative py-14 md:py-24 lg:py-28 bg-gradient-to-b from-zinc-950 via-zinc-900 to-zinc-950">
+    <div className="max-w-7xl mx-auto px-4 md:px-6 lg:px-8 grid lg:grid-cols-[1fr_auto] items-center gap-10 lg:gap-16">
+      <div className="max-w-2xl">
+        {/* On small screens a compact portrait sits beside the name so the name stays near the top. */}
+        <div className="flex items-center gap-4 lg:block">
           <img
             src={CONFIG.profileImg}
-            alt="Vijay Shukla profile"
-            className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 h-40 w-40 md:h-52 md:w-52 rounded-full object-cover ring-2 ring-teal-400/60 border border-zinc-800 shadow-xl z-20"
+            alt="Portrait of Vijay Shukla"
+            width={480}
+            height={480}
+            className="lg:hidden h-20 w-20 sm:h-24 sm:w-24 shrink-0 rounded-2xl object-cover ring-2 ring-teal-400/50"
           />
-
-          {/* Orbit rings */}
-          <div className="absolute inset-0 flex items-center justify-center pointer-events-none">
-            <div className="relative">
-              <div className="h-72 w-72 rounded-full border-2 border-dashed border-teal-500/30" />
-              <div className="absolute inset-0 m-auto h-48 w-48 rounded-full border-2 border-dashed border-emerald-400/25" />
-            </div>
-          </div>
-
-          {/* Orbiting nodes */}
-          <div className="absolute inset-0 flex items-center justify-center">
-            <OrbitingTiles />
+          <div>
+            <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight text-white">Vijay Shukla</h1>
+            <p className="mt-2 text-lg sm:text-xl lg:text-2xl font-semibold text-teal-400">{CONFIG.role}</p>
           </div>
         </div>
+        <p className="mt-6 text-zinc-300 text-lg md:text-xl leading-relaxed">
+          I design and run secure, automated platforms across cloud, on-premise, and hybrid
+          environments, and I stay hands-on from the first pipeline to launch-day support.
+        </p>
+        <div className="mt-8 flex flex-wrap gap-3">
+          <a href="/projects/" className="px-6 py-3 rounded-2xl bg-teal-500/90 hover:bg-teal-400 text-zinc-900 font-medium inline-flex items-center gap-2">
+            View case studies <ArrowRight className="h-4 w-4" />
+          </a>
+          <a href="/contact/" className="px-6 py-3 rounded-2xl border border-zinc-700 text-zinc-200 hover:bg-zinc-800 inline-flex items-center gap-2">
+            Contact
+          </a>
+        </div>
+        <p className="mt-8 text-sm text-zinc-400">
+          <TypewriterWords />{" "}across cloud, on-premise, and hybrid environments, so teams move faster and safer.
+        </p>
+        <ul aria-label="Core skills" className="mt-4 flex flex-wrap gap-2">
+          {CORE_SKILLS.map((s) => (
+            <li key={s} className="px-3 py-1 rounded-full border border-zinc-700 bg-zinc-900/60 text-zinc-300 text-xs">
+              {s}
+            </li>
+          ))}
+        </ul>
+      </div>
+      <div className="hidden lg:block">
+        <img
+          src={CONFIG.profileImg}
+          alt="Portrait of Vijay Shukla"
+          width={480}
+          height={480}
+          className="h-80 w-80 xl:h-96 xl:w-96 rounded-3xl object-cover border border-zinc-800 ring-1 ring-teal-500/30 shadow-2xl shadow-teal-900/20"
+        />
       </div>
     </div>
   </section>
 );
 
-// Orbit tiles via trig; orientation remains upright
-function OrbitingTiles() {
-  const [time, setTime] = React.useState(0);
-  React.useEffect(() => {
-    let frame: number;
-    const loop = (t: number) => {
-      setTime(t);
-      frame = requestAnimationFrame(loop);
-    };
-    frame = requestAnimationFrame(loop);
-    return () => cancelAnimationFrame(frame);
-  }, []);
-
-  const nodes = [
-    { icon: <Cpu className="h-4 w-4" />, label: "Build", start: 270 },
-    { icon: <Boxes className="h-4 w-4" />, label: "Release", start: 330 },
-    { icon: <ServerCog className="h-4 w-4" />, label: "Operate", start: 30 },
-    { icon: <IconLineChart className="h-4 w-4" />, label: "Monitor", start: 90 },
-    { icon: <Shield className="h-4 w-4" />, label: "Secure", start: 150 },
-    { icon: <KeyRound className="h-4 w-4" />, label: "Secrets", start: 210 },
-  ];
-
-  return (
-    <>
-      {nodes.map((n, i) => {
-        const speed = 0.0001; // radians/ms
-        const angle = ((n.start * Math.PI) / 180 + time * speed) % (2 * Math.PI);
-        const radius = 160; // clear bigger avatar
-        const x = Math.cos(angle) * radius;
-        const y = Math.sin(angle) * radius;
-        return (
-          <div
-            key={i}
-            className="absolute select-none"
-            style={{
-              top: `calc(50% + ${y}px)`,
-              left: `calc(50% + ${x}px)`,
-              transform: "translate(-50%, -50%)",
-            }}
-          >
-            <div className="px-3 py-2 rounded-2xl bg-zinc-800/70 border border-zinc-700 text-zinc-200 text-xs flex items-center gap-2 shadow">
-              {n.icon}
-              <span className="uppercase tracking-widest">{n.label}</span>
-            </div>
-          </div>
-        );
-      })}
-    </>
-  );
-}
-
 // ---------- Stats / Metrics band ----------
 const stats = [
   { value: "3+", label: "Years in DevOps" },
-  { value: "40%", label: "Downtime Reduced" },
+  { value: "40%", label: "Downtime reduced" },
+  { value: "PyPI", label: "Open-source tool, Session Pulse (MIT)" },
+  { value: "AWS", label: "Production launch with post-launch support" },
 ];
 
 export const Stats = () => (
   <section className="py-12 bg-zinc-950 border-t border-zinc-800">
     <div className="max-w-7xl mx-auto px-4 md:px-6 lg:px-8">
-      <div className="grid grid-cols-2 gap-4 md:gap-6 max-w-2xl mx-auto">
+      <ul aria-label="Proof points" className="grid grid-cols-2 lg:grid-cols-4 gap-4 md:gap-6">
         {stats.map((s, i) => (
-          <motion.div
+          <motion.li
             key={s.label}
             initial={{ opacity: 0, y: 16 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, margin: "-40px" }}
             transition={{ duration: 0.5, delay: i * 0.08 }}
-            className="rounded-3xl border-2 border-teal-500/40 bg-zinc-800/80 p-6 text-center shadow-xl shadow-teal-900/30"
+            className="rounded-3xl border-2 border-teal-500/40 bg-zinc-800/80 p-5 md:p-6 shadow-xl shadow-teal-900/30"
           >
-            <p className="text-4xl md:text-5xl font-bold text-teal-400">{s.value}</p>
-            <p className="mt-2 text-sm text-zinc-400 tracking-wide">{s.label}</p>
-          </motion.div>
+            <p className="text-3xl md:text-4xl font-bold text-teal-400">{s.value}</p>
+            <p className="mt-2 text-sm text-zinc-400">{s.label}</p>
+          </motion.li>
         ))}
-      </div>
+      </ul>
     </div>
   </section>
 );
@@ -423,6 +363,7 @@ type Project = {
   slug: string;
   title: string;
   category: string;
+  outcome: string; // one line, shown on compact cards
   challenge: string;
   solution: string;
   impact: string;
@@ -438,6 +379,7 @@ export const projects: Project[] = [
     slug: "commerce-platform",
     title: "B2B Commerce Platform: Cloud Build-out & Production Launch",
     category: "Cloud & DevSecOps",
+    outcome: "Taken to production on AWS, with a security audit that found 24 issues and a prioritized fix plan.",
     challenge: "A B2B retail distributor needed its CRM, mobile-app APIs, and legacy data moved onto a secure, observable cloud platform.",
     solution: "Built dev/staging/prod on AWS (RDS PostgreSQL, S3, ECR, CI pipelines), ran a phased legacy data migration, added daily AWS Backup, cAdvisor/Loki/Grafana monitoring, and Metabase dashboards exposed to AI tools via MCP behind Cloudflare Access.",
     impact: "Production launch with post-launch support; a security audit surfaced 24 findings (4 critical) with a prioritized fix plan; idle cloud resources cleaned up to cut spend.",
@@ -449,6 +391,7 @@ export const projects: Project[] = [
     slug: "self-hosted-ai-assistant",
     title: "Self-hosted AI Assistant + WhatsApp Field-Ops Bot",
     category: "AI & Automation",
+    outcome: "An on-premise LLM assistant and a WhatsApp bot that logs field requests straight into ERPNext.",
     challenge: "A construction group’s site teams needed quick answers and simple daily reporting—without sending company data to public AI services.",
     solution: "On-prem LLM assistant (vLLM on GPU, Qwen2.5-14B) with RAG over company handbooks inside the team chat, plus a Twilio WhatsApp bot that syncs staff KYC onboarding, payment and material requests, and daily site updates into ERPNext.",
     impact: "Standardized field reporting across sites in Hindi, Hinglish, and English, with sensitive data kept in-house.",
@@ -460,6 +403,7 @@ export const projects: Project[] = [
     slug: "group-hrms",
     title: "Group-wide HRMS on ERPNext / Frappe HR",
     category: "ERP & HR Automation",
+    outcome: "Monthly payroll runs end to end from a single HR system.",
     challenge: "Five group companies across several office locations needed one HR system with reliable attendance and payroll.",
     solution: "Frappe HR with biometric attendance sync, geo-fenced check-in, leave policies and approvals, payroll with salary-slip emails, per-company branding, and an employee self-service portal.",
     impact: "One HR platform for 5 companies; monthly payroll run end to end from a single system.",
@@ -471,6 +415,7 @@ export const projects: Project[] = [
     slug: "internal-platform",
     title: "Self-hosted Internal Platform & Security Tooling",
     category: "Platform & Security",
+    outcome: "Lower hosting spend and one monitored, auditable stack, published through tunnels instead of open ports.",
     challenge: "Cut hosting costs while getting visibility and control across the company’s internal services.",
     solution: "Moved team chat from EKS to an on-prem server; set up Prometheus/Grafana/Loki/Blackbox monitoring with chat alerting; self-hosted OpenProject, Snipe-IT asset inventory, and Strapi CMS on Docker behind Caddy and Cloudflare Tunnel; added SonarQube + DefectDojo for AppSec.",
     impact: "Lower hosting spend and one monitored, auditable stack, published through tunnels instead of open ports.",
@@ -482,6 +427,7 @@ export const projects: Project[] = [
     slug: "session-pulse",
     title: "Open Source: Session Pulse for Claude Code",
     category: "Open Source",
+    outcome: "Published on PyPI under MIT, with CI on Python 3.11–3.13.",
     challenge: "Developers running several AI coding sessions had no simple way to see what each was doing or where their time went.",
     solution: "A Python package with a local dashboard and tray indicator: live sessions, token use by model, active hours, a to-do board, and AI-generated follow-ups.",
     impact: "Published on PyPI under MIT, with CI on Python 3.11–3.13.",
@@ -494,6 +440,7 @@ export const projects: Project[] = [
     slug: "eks-optimization-dr",
     title: "AWS EKS Infra Optimization + DR",
     category: "Kubernetes & DR",
+    outcome: "Higher reliability and disaster-recovery readiness, with better observability.",
     challenge: "SaaS workloads needed reliable ingress, backups, and alerting on EKS.",
     solution: "Improved ingress, added Velero backups, tuned Prometheus/Alertmanager, GitLab CI pipelines.",
     impact: "Higher reliability and DR readiness with better observability.",
@@ -506,6 +453,7 @@ export const projects: Project[] = [
     slug: "fastlane-ios-cicd",
     title: "Fastlane + GitHub Actions: 50+ iOS Apps to TestFlight",
     category: "CI/CD",
+    outcome: "Release time went from hours to minutes, consistently across 50+ iOS apps.",
     challenge: "Manual deployment across 50+ apps was slow and error-prone.",
     solution: "End-to-end CI/CD with Fastlane, GitHub Actions, signed builds, lane conventions, reusable workflows.",
     impact: "Release time: hours → minutes. 100% consistency across apps.",
@@ -517,6 +465,7 @@ export const projects: Project[] = [
     slug: "central-monitoring",
     title: "Company-wide Central Monitoring & Logging",
     category: "Observability",
+    outcome: "Downtime down 40% and incident detection up 70%.",
     challenge: "Fragmented observability across servers and services.",
     solution: "Prometheus + Grafana + Loki + Promtail with exporters and SLO-based alerting.",
     impact: "Downtime −40%, incident detection +70%.",
@@ -528,6 +477,7 @@ export const projects: Project[] = [
     slug: "vault-multi-cluster",
     title: "Multi-Cluster K8s Secret Management with Vault",
     category: "Secrets Management",
+    outcome: "Simpler, audit-friendly secrets management and safer deploys.",
     challenge: "Secret sprawl and inconsistent auth across clusters.",
     solution: "Vault with multi-cluster auth, JWT/Kubernetes methods, standardized secret engines.",
     impact: "Simplified secrets mgmt; audit-friendly; safer deploys.",
@@ -565,7 +515,7 @@ export const Projects = ({
             href={href}
             {...(p.link ? { target: "_blank", rel: "noopener noreferrer" } : {})}
             whileHover={{ y: -4 }}
-            className="group scroll-mt-24 rounded-3xl border-2 border-teal-500/40 bg-zinc-800/80 p-6 hover:border-teal-400 hover:bg-zinc-800/90 transition shadow-xl shadow-teal-900/30"
+            className="group scroll-mt-24 flex flex-col rounded-3xl border-2 border-teal-500/40 bg-zinc-800/80 p-6 hover:border-teal-400 hover:bg-zinc-800/90 transition shadow-xl shadow-teal-900/30"
           >
             {/* Media per-project; cards without an image get a tag mosaic */}
             <div className="h-36 w-full rounded-2xl border border-zinc-800 mb-4 overflow-hidden bg-gradient-to-br from-teal-900/40 via-zinc-800 to-zinc-900">
@@ -609,14 +559,42 @@ export const Projects = ({
             <h3 className="text-lg font-semibold text-white group-hover:text-teal-300">
               {p.title}
             </h3>
-            <p className="mt-2 text-zinc-400 text-sm">{p.challenge}</p>
-            <p className="mt-1 text-zinc-300 text-sm">{p.solution}</p>
-            <p className="mt-2 text-emerald-300/90 text-sm">{p.impact}</p>
-            <div className="mt-4 flex flex-wrap gap-2">
-              {p.tags.map((t) => (
-                <Badge key={t}>{t}</Badge>
-              ))}
-            </div>
+            {featured ? (
+              <>
+                <p className="mt-2 text-zinc-300 text-sm leading-relaxed">{p.outcome}</p>
+                <div className="mt-4 flex flex-wrap gap-2">
+                  {p.tags.slice(0, 3).map((t) => (
+                    <Badge key={t}>{t}</Badge>
+                  ))}
+                </div>
+                <span className="mt-5 inline-flex items-center gap-1.5 text-sm font-medium text-teal-300 group-hover:text-teal-200">
+                  {p.link ? "View on GitHub" : "Read more"} <ArrowRight className="h-4 w-4" />
+                </span>
+              </>
+            ) : (
+              <>
+                <p className="mt-2 text-emerald-300/90 text-sm font-medium">{p.outcome}</p>
+                <dl className="mt-4 space-y-3 text-sm">
+                  <div>
+                    <dt className="text-xs uppercase tracking-widest text-zinc-500">Challenge</dt>
+                    <dd className="mt-1 text-zinc-400">{p.challenge}</dd>
+                  </div>
+                  <div>
+                    <dt className="text-xs uppercase tracking-widest text-zinc-500">What I built</dt>
+                    <dd className="mt-1 text-zinc-300">{p.solution}</dd>
+                  </div>
+                  <div>
+                    <dt className="text-xs uppercase tracking-widest text-zinc-500">Impact</dt>
+                    <dd className="mt-1 text-zinc-300">{p.impact}</dd>
+                  </div>
+                </dl>
+                <div className="mt-4 flex flex-wrap gap-2">
+                  {p.tags.map((t) => (
+                    <Badge key={t}>{t}</Badge>
+                  ))}
+                </div>
+              </>
+            )}
           </Card>
           );
         })}
@@ -1265,21 +1243,57 @@ const serviceOfferings = [
     icon: <ServerCog className="h-6 w-6" />,
     title: "Cloud & Infrastructure",
     description: "AWS, Kubernetes/EKS, and Terraform. Design and run resilient, cost-efficient platforms.",
+    who: "Teams moving to AWS or Kubernetes, or running a mix of cloud and on-premise servers.",
+    included: "AWS (EC2, S3, RDS, ECR, VPC, IAM), Terraform, Kubernetes/EKS, Docker & Compose, Caddy, Cloudflare Tunnel.",
+    deliverables: "Dev, staging and production environments; phased data migration; daily backups; Velero backups for EKS; clean-up of idle cloud resources.",
   },
   {
     icon: <Boxes className="h-6 w-6" />,
     title: "CI/CD Automation",
     description: "GitHub Actions, GitLab CI, ArgoCD, Fastlane. Ship faster with reliable, repeatable pipelines.",
+    who: "Teams whose releases are slow, manual or error-prone.",
+    included: "GitHub Actions, GitLab CI, ArgoCD, Fastlane, TeamCity, Jenkins.",
+    deliverables: "Reusable workflows, signed builds, lane conventions, GitOps deployment. On one project, release time went from hours to minutes.",
   },
   {
     icon: <IconLineChart className="h-6 w-6" />,
     title: "Observability & SRE",
     description: "Prometheus, Grafana, Loki with SLO-based alerting that cuts downtime and noise.",
+    who: "Teams with fragmented monitoring who learn about incidents late.",
+    included: "Prometheus, Grafana, Loki, Promtail, cAdvisor, Blackbox Exporter.",
+    deliverables: "Central monitoring and logging, SLO-based alerting, chat alerts, dashboards. Downtime reduced by 40% on one engagement.",
   },
   {
     icon: <Shield className="h-6 w-6" />,
     title: "DevSecOps & Security",
     description: "Vault, IAM, zero-trust networking, and WAF — security baked into every stage of delivery.",
+    who: "Teams that need security built into delivery, or an independent look at what they run today.",
+    included: "Vault, KMS and IAM policies, Cloudflare Access, zero-trust networking, WAF, SonarQube, DefectDojo, security audits.",
+    deliverables: "Security audit with a prioritized fix plan; multi-cluster secret management with Vault; code scanning and vulnerability tracking.",
+  },
+];
+
+// Answers use only facts already on the site. Pricing and start time are left out until Vijay supplies them.
+export const SERVICE_FAQ = [
+  {
+    q: "Which engagement models do you offer?",
+    a: "Four: hourly (on-demand work), retainer packages (part-time weekly or monthly support), a dedicated full-time engagement, and fixed-scope projects.",
+  },
+  {
+    q: "What kind of work do you take on?",
+    a: "Cloud and infrastructure, CI/CD automation, observability and SRE, and DevSecOps. I have also built self-hosted AI assistants and ERP/HR automation; see the case studies.",
+  },
+  {
+    q: "Can you build AI tools without sending our data to public AI services?",
+    a: "Yes. For a construction group I built an on-premise assistant (vLLM on a GPU, with RAG over company handbooks) so sensitive data stayed in-house.",
+  },
+  {
+    q: "Can you review the security of what we already run?",
+    a: "Yes. On a B2B commerce platform, a security audit surfaced 24 findings, 4 of them critical, with a prioritized fix plan.",
+  },
+  {
+    q: "Do you stay on after launch?",
+    a: "On the B2B commerce platform I supported the production launch and the period after it. Ongoing support can also run as a retainer.",
   },
 ];
 
@@ -1310,17 +1324,40 @@ const engagementModels = [
   },
 ];
 
-export const Services = ({ level = 2, compact = false }: { level?: 1 | 2; compact?: boolean }) => (
+export const Services = ({ level = 2, compact = false, title = "Services" }: { level?: 1 | 2; compact?: boolean; title?: string }) => (
   <section id="services" className="py-20 bg-zinc-950/95 border-t border-zinc-800">
     <div className="max-w-7xl mx-auto px-4 md:px-6 lg:px-8">
       <SectionHeader
         kicker="What I Offer"
-        title="Services"
+        title={title}
         level={level}
         subtitle="DevOps, cloud, and security expertise — delivered through the engagement model that fits your team."
       />
 
-      {/* Capabilities */}
+      {/* Capabilities: short cards on the home page, full who/what/deliverables rows on /services/ */}
+      {!compact && (
+        <div className="divide-y divide-zinc-800 border-y border-zinc-800">
+          {serviceOfferings.map((s) => (
+            <article key={s.title} className="grid gap-6 py-8 lg:grid-cols-[minmax(0,1.1fr)_repeat(3,minmax(0,1fr))]">
+              <div>
+                <div className="inline-flex items-center justify-center h-11 w-11 rounded-2xl bg-teal-500/10 text-teal-400 mb-3">{s.icon}</div>
+                <h3 className="text-white text-lg font-semibold">{s.title}</h3>
+              </div>
+              {[
+                ["Who it is for", s.who],
+                ["What’s included", s.included],
+                ["Typical deliverables", s.deliverables],
+              ].map(([label, text]) => (
+                <div key={label}>
+                  <p className="text-xs uppercase tracking-widest text-teal-400/90 font-semibold">{label}</p>
+                  <p className="mt-2 text-sm text-zinc-300 leading-relaxed">{text}</p>
+                </div>
+              ))}
+            </article>
+          ))}
+        </div>
+      )}
+      {compact && (
       <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
         {serviceOfferings.map((s) => (
           <div
@@ -1338,6 +1375,7 @@ export const Services = ({ level = 2, compact = false }: { level?: 1 | 2; compac
           </div>
         ))}
       </div>
+      )}
 
       {compact ? (
         <div className="mt-10 text-center">
@@ -1348,9 +1386,8 @@ export const Services = ({ level = 2, compact = false }: { level?: 1 | 2; compac
       ) : (
       <>
       {/* Engagement models */}
-      <h3 className="text-center text-zinc-200 text-lg font-medium mt-14 mb-6">
-        Flexible engagement models
-      </h3>
+      <h2 className="text-white text-2xl md:text-3xl font-semibold mt-16 mb-2">Engagement models</h2>
+      <p className="text-zinc-400 mb-6">Pick the shape that fits your team. If you are not sure, tell me what you need and I’ll suggest one.</p>
       <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
         {engagementModels.map((service, i) => (
           <div
@@ -1360,11 +1397,25 @@ export const Services = ({ level = 2, compact = false }: { level?: 1 | 2; compac
             <div className="absolute top-0 -inset-full h-full w-1/2 z-5 block transform -skew-x-12 bg-gradient-to-r from-transparent to-white opacity-40 group-hover:animate-shine" />
             <div className="relative z-10 text-center">
               <div className="inline-flex items-center justify-center h-12 w-12 rounded-2xl bg-teal-500/10 text-teal-400 mb-3">{service.icon}</div>
-              <h4 className="text-lg font-semibold text-white mb-1">{service.title}</h4>
+              <h3 className="text-lg font-semibold text-white mb-1">{service.title}</h3>
               <p className="text-sm text-teal-400 mb-3">{service.subtitle}</p>
               <p className="text-zinc-300 text-sm">{service.description}</p>
             </div>
           </div>
+        ))}
+      </div>
+
+      {/* FAQ: native <details>, works without JavaScript */}
+      <h2 className="text-white text-2xl md:text-3xl font-semibold mt-16 mb-6">Frequently asked questions</h2>
+      <div className="space-y-3">
+        {SERVICE_FAQ.map((f) => (
+          <details key={f.q} className="group rounded-2xl border border-zinc-700 bg-zinc-800/70 open:border-teal-500/50">
+            <summary className="flex cursor-pointer list-none items-center justify-between gap-4 px-5 py-4 text-white font-medium [&::-webkit-details-marker]:hidden">
+              {f.q}
+              <ChevronRight aria-hidden className="h-4 w-4 shrink-0 text-teal-400 transition-transform group-open:rotate-90" />
+            </summary>
+            <p className="px-5 pb-5 text-sm text-zinc-300 leading-relaxed">{f.a}</p>
+          </details>
         ))}
       </div>
       </>

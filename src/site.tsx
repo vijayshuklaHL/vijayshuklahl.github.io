@@ -150,7 +150,7 @@ export const routes: Route[] = [
       "Cloud and infrastructure, CI/CD automation, observability and SRE, and DevSecOps, offered hourly, on retainer, dedicated, or as fixed-scope projects.",
     body: () => (
       <>
-        <Services level={1} />
+        <Services level={1} title="DevOps, Cloud & Security Services" />
         <CallToAction />
       </>
     ),
