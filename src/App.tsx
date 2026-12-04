@@ -16,6 +16,8 @@ import {
   CheckCircle2,
   Menu,
   X,
+  Sun,
+  Moon,
   Pause,
   Play,
   ChevronLeft,
@@ -136,6 +138,33 @@ export const NAV_LINKS = [
   { href: "/contact/", label: "Contact" },
 ];
 
+// Light/dark switch. Both icons render on the server; CSS (index.css) shows the right one,
+// so the prerendered HTML and the hydrated page always match.
+const ThemeToggle = () => {
+  const toggle = () => {
+    const root = document.documentElement;
+    const next = root.getAttribute("data-theme") === "dark" ? "light" : "dark";
+    root.setAttribute("data-theme", next);
+    try {
+      localStorage.setItem("theme", next);
+    } catch {
+      /* storage blocked: the choice lasts for this page view only */
+    }
+  };
+  return (
+    <button
+      type="button"
+      onClick={toggle}
+      aria-label="Switch between light and dark theme"
+      title="Light / dark"
+      className="p-1.5 sm:p-2 rounded-xl text-zinc-300 hover:bg-zinc-800"
+    >
+      <Moon aria-hidden className="theme-icon-moon h-5 w-5" />
+      <Sun aria-hidden className="theme-icon-sun h-5 w-5" />
+    </button>
+  );
+};
+
 export const NavBar = ({ current }: { current: string }) => {
   const [open, setOpen] = useState(false);
   const linkClass = (href: string) =>
@@ -157,6 +186,7 @@ export const NavBar = ({ current }: { current: string }) => {
           <a href={CONFIG.whatsapp} target="_blank" rel="noopener noreferrer" aria-label="WhatsApp" className="p-1.5 sm:p-2 rounded-xl hover:bg-zinc-800">
             <FaWhatsapp className="h-5 w-5 text-green-500" />
           </a>
+          <ThemeToggle />
           <span className="hidden md:inline-flex">
             <PillButton href="/Vijay_Shukla_Resume.pdf">
               Resume <Download className="h-4 w-4" />

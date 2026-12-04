@@ -2,8 +2,71 @@
 @tailwind components;
 @tailwind utilities;
 
+/* Theme palette (RGB triplets for tailwind.config.js). Light is the default; the inline script in
+   index.html sets data-theme="dark" before first paint when the visitor chose it or the OS prefers it. */
 :root {
+  color-scheme: light;
+  --white: 9 9 11; /* headings: near-black on light */
+  --zinc-50: 9 9 11;
+  --zinc-100: 24 24 27;
+  --zinc-200: 39 39 42;
+  --zinc-300: 63 63 70; /* body text */
+  --zinc-400: 82 82 91; /* muted text */
+  --zinc-500: 113 113 122;
+  --zinc-600: 161 161 170;
+  --zinc-700: 212 212 216;
+  --zinc-800: 228 228 231; /* borders */
+  --zinc-900: 255 255 255; /* cards, button text on teal */
+  --zinc-950: 246 246 247; /* page background */
+  /* Deeper teal so accents and white button text pass AA contrast on light backgrounds */
+  --teal-50: 4 47 46;
+  --teal-100: 19 78 74;
+  --teal-200: 19 78 74;
+  --teal-300: 17 94 89;
+  --teal-400: 17 94 89;
+  --teal-500: 15 118 110;
+  --teal-600: 13 148 136;
+  --teal-700: 20 184 166;
+  --teal-800: 153 246 228;
+  --teal-900: 204 251 241;
+  --teal-950: 240 253 250;
+  --emerald-300: 6 95 70;
+  --red-400: 185 28 28;
+}
+
+:root[data-theme="dark"] {
   color-scheme: dark;
+  --white: 255 255 255;
+  --zinc-50: 250 250 250;
+  --zinc-100: 244 244 245;
+  --zinc-200: 228 228 231;
+  --zinc-300: 212 212 216;
+  --zinc-400: 161 161 170;
+  --zinc-500: 113 113 122;
+  --zinc-600: 82 82 91;
+  --zinc-700: 63 63 70;
+  --zinc-800: 39 39 42;
+  --zinc-900: 24 24 27;
+  --zinc-950: 9 9 11;
+  --teal-50: 240 253 250;
+  --teal-100: 204 251 241;
+  --teal-200: 153 246 228;
+  --teal-300: 94 234 212;
+  --teal-400: 45 212 191;
+  --teal-500: 20 184 166;
+  --teal-600: 13 148 136;
+  --teal-700: 15 118 110;
+  --teal-800: 17 94 89;
+  --teal-900: 19 78 74;
+  --teal-950: 4 47 46;
+  --emerald-300: 110 231 183;
+  --red-400: 248 113 113;
+}
+
+/* Theme switch: show the icon for the theme you'd switch to */
+:root[data-theme="dark"] .theme-icon-moon,
+:root:not([data-theme="dark"]) .theme-icon-sun {
+  display: none;
 }
 
 /* Holographic Card Effect */
